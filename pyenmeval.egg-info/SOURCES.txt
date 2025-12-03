@@ -16,3 +16,6 @@ pyenmeval.egg-info/requires.txt
 pyenmeval.egg-info/top_level.txt
 tests/test1.py
 tests/test2.py
+tests/test3.py
+tests/test4.py
+tests/test5.py
