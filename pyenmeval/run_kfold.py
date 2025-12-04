@@ -11,7 +11,7 @@ def run_block(self, min_points_per_block=2):
     from shapely.geometry import Point
 
     if not hasattr(self, 'occ_df') or self.occ_df is None:
-        raise ValueError("Occurrence data (occ_df) with coordinate columns is required for ‘block’.")
+        raise ValueError("Occurrence data (occ_df) with coordinate columns is required for 'block'.")
 
     occ = self.occ_df.copy()
 

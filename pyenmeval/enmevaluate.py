@@ -9,42 +9,42 @@ from sklearn.metrics import roc_auc_score
 import os
 
 # ===============================
-# VALIDACIONES
+# VALIDATIONS
 # ===============================
 def validate_occurrences(df: pd.DataFrame):
     required_cols = ['species', 'lon', 'lat', 'year']
     missing = [col for col in required_cols if col not in df.columns]
     if missing:
-        raise ValueError(f"Columnas faltantes en DataFrame de ocurrencias: {missing}")
+        raise ValueError(f"Missing columns in occurrence DataFrame: {missing}")
     if df.empty:
-        raise ValueError("El DataFrame de ocurrencias está vacío.")
-    print("✅ DataFrame de ocurrencias validado correctamente.")
+        raise ValueError("The DataFrame of occurrences is empty..")
+    print("DataFrame of occurrences successfully validated.")
 
 def validate_gdf_crs(gdf: gpd.GeoDataFrame):
     if gdf.crs is None:
-        raise ValueError("GeoDataFrame no tiene CRS definido. Use gdf.set_crs(epsg=XXXX)")
-    print("✅ GeoDataFrame tiene CRS definido correctamente.")
+        raise ValueError("GeoDataFrame does not have a defined CRS. Use gdf.set_crs(epsg=XXXX)")
+    print("GeoDataFrame has CRS defined correctly.")
 
 def validate_min_points(df: pd.DataFrame, min_points: int = 5):
     if len(df) < min_points:
-        raise ValueError(f"Datos insuficientes: {len(df)} puntos. Se requieren al menos {min_points}.")
-    print(f"✅ Número de puntos suficiente: {len(df)} >= {min_points}")
+        raise ValueError(f"Insufficient data: {len(df)} points. At least {min_points} are required.")
+    print(f"Sufficient number of points:  {len(df)} >= {min_points}")
 
 def validate_rasters(raster_paths: list):
     if not raster_paths:
-        raise ValueError("Lista de rasters vacía.")
+        raise ValueError("rasters list empty.")
     for r in raster_paths:
         if not os.path.exists(r):
-            raise FileNotFoundError(f"Raster no encontrado: {r}")
+            raise FileNotFoundError(f"Raster not found: {r}")
         try:
             with rasterio.open(r):
                 pass
         except Exception as e:
-            raise ValueError(f"No se pudo abrir raster {r}: {e}")
-    print("✅ Archivos raster validados correctamente.")
+            raise ValueError(f"Unable to open raster {r}: {e}")
+    print("Correctly validated raster files.")
 
 # ===============================
-# FUNCIONES AUXILIARES
+# AUXILIARY FUNCTIONS
 # ===============================
 def _thin_distance_once(coords, min_dist):
     n = coords.shape[0]
@@ -108,7 +108,7 @@ def extract_raster_values(points_df, raster_files):
     return np.array(values).T
 
 # ===============================
-# CLASE PRINCIPAL
+# MAIN CLASS
 # ===============================
 class ENMevaluate:
     def __init__(self, occ_df, env_values, bg_df, k=5, partition_method="kfold",
@@ -118,7 +118,7 @@ class ENMevaluate:
             validate_gdf_crs(occ_df)
         validate_min_points(occ_df, min_points=5)
         if bg_df is not None and len(bg_df) == 0:
-            raise ValueError("bg_df no puede estar vacío")
+            raise ValueError("bg_df cannot be empty")
 
         self.occ_df = occ_df.copy()
         self.env_values = env_values
@@ -135,14 +135,14 @@ class ENMevaluate:
         if self.thin_distance is not None:
             self.occ_df = thin_points(self.occ_df, self.thin_distance)
 
-        # balanceo regional
+        # regional balancing
         if self.balance_region_col is not None:
             if not isinstance(self.occ_df, gpd.GeoDataFrame):
-                raise ValueError("balance_region_col requiere GeoDataFrame")
+                raise ValueError("balance_region_col requires GeoDataFrame")
             self.occ_df = stratified_downsample_by_region(self.occ_df, self.balance_region_col)
 
     # -------------------------------
-    # MÉTODOS PRIVADOS
+    # PRIVATE METHODS
     # -------------------------------
     def _train_maxent(self, train_idx, X_all, y_all):
         train_X = X_all[train_idx]
@@ -157,7 +157,7 @@ class ENMevaluate:
         return model.predict_proba(X_all[idx])[:, 1]
 
     # -------------------------------
-    # MÉTODOS PÚBLICOS
+    # PUBLIC METHODS
     # -------------------------------
     def run_kfold(self):
         if self.bg_df is None:
@@ -203,7 +203,7 @@ class ENMevaluate:
         self.results = pd.DataFrame(fold_results)
         valid = self.results.dropna(subset=['auc'])
         if valid.empty or valid['auc'].max() <= 0:
-            print("No hay folds válidos.")
+            print("There are no valid folds..")
             self.model = None
         else:
             best_fold = valid.loc[valid['auc'].idxmax()]['fold']
@@ -256,14 +256,14 @@ class ENMevaluate:
         self.results = pd.DataFrame(fold_results)
         best_fold = self.results['auc'].idxmax()
         self.model = self.models[best_fold]
-        print(f"Mejor fold Jackknife: {best_fold+1}")
+        print(f"Best fold Jackknife: {best_fold+1}")
         return self.results
 
     def run_block(self, block_labels):
         if self.bg_df is None:
             raise ValueError("bg_df required for training.")
         if len(block_labels) != len(self.occ_df):
-            raise ValueError("block_labels debe tener la misma longitud que occ_df")
+            raise ValueError("block_labels must have the same length as occ_df")
 
         X = np.array(self.env_values)
         if X.ndim == 1:
@@ -308,13 +308,13 @@ class ENMevaluate:
         self.results = pd.DataFrame(fold_results)
         best_fold = self.results['auc'].idxmax()
         self.model = self.models[best_fold]
-        print(f"Mejor fold Block: {best_fold+1}")
+        print(f"Best fold Block: {best_fold+1}")
         return self.results
 
     def predict_to_raster(self, raster_files, output_path):
         validate_rasters(raster_files)
         if not hasattr(self, "model") or self.model is None:
-            raise ValueError("Debes ejecutar run_kfold() o similar y tener un modelo válido antes de predecir.")
+            raise ValueError("You must run run_kfold() or similar and have a valid model before predicting.")
 
         env_stack = []
         for raster_path in raster_files:
@@ -331,4 +331,4 @@ class ENMevaluate:
         with rasterio.open(output_path, 'w', **profile) as dst:
             dst.write(y_pred_raster.astype(rasterio.float32), 1)
 
-        print(f"✅ Raster guardado: {output_path}")
+        print(f"raster saved: {output_path}")
