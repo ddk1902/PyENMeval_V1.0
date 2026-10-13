@@ -20,5 +20,5 @@ def generar_mapa_promedio(raster_files, output_path):
     for ds in datasets:
         ds.close()
 
-    print(f"✅ Mapa promedio guardado en: {output_path}")
+    print(f"Mapa promedio guardado en: {output_path}")
     return output_path

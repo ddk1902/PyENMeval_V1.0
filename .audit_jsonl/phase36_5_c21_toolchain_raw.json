@@ -1,0 +1,64 @@
+{
+  "R_exe_exists": true,
+  "R_CMD_config_CC": {
+    "code": 0,
+    "out": "gcc\n",
+    "err": ""
+  },
+  "R_CMD_config_CXX": {
+    "code": 0,
+    "out": "g++ -std=gnu++17\n",
+    "err": ""
+  },
+  "R_CMD_config_MAKE": {
+    "code": 0,
+    "out": "make\n",
+    "err": ""
+  },
+  "ls_RBuildTools": [
+    "C:\\RBuildTools\\4.4"
+  ],
+  "ls_mingw64_bin": [
+    ".gitkeep",
+    "addr2line.exe",
+    "adig.exe",
+    "ahost.exe",
+    "ar.exe",
+    "as.exe",
+    "asn1Coding.exe",
+    "asn1Decoding.exe",
+    "asn1Parser.exe",
+    "boxdumper.exe",
+    "c++.exe",
+    "c++filt.exe",
+    "caca-config",
+    "cacaclock.exe",
+    "cacademo.exe",
+    "cacafire.exe",
+    "cacaplay.exe",
+    "cacaview.exe",
+    "clp.exe",
+    "cmake.exe",
+    "cmcldeps.exe",
+    "cpack.exe",
+    "cpp.exe",
+    "croco-0.6-config",
+    "ctest.exe",
+    "curl-config",
+    "c_rehash",
+    "dbus-daemon.exe",
+    "dbus-launch.exe",
+    "dbus-monitor.exe"
+  ],
+  "gcc_direct": {
+    "code": 0,
+    "out": "gcc.exe (GCC) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "err": ""
+  },
+  "make_direct": {
+    "code": 0,
+    "out": "GNU Make 4.4.1\nBuilt for x86_64-pc-msys\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "err": ""
+  },
+  "src_makevars": "CXX_STD = CXX17\nPKG_CXXFLAGS=-Iglmnetpp/include -Iglmnetpp/src -Iglmnetpp/test -DEIGEN_PERMANENTLY_DISABLE_STUPID_WARNINGS\n"
+}

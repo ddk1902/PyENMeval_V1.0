@@ -1,0 +1,52 @@
+{
+  "phase": "36.5-C20",
+  "title": "Instrumentacion experimental de glmnet para determinar lambda_max",
+  "status": "EXECUTED",
+  "state": "PARTIALLY_OBSERVED",
+  "production_files_modified": false,
+  "global_equivalence_claim": false,
+  "integrity_before": {
+    "head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+    "status_truncated": " M pyenmeval/__pycache__/enmevaluate.cpython-311.pyc\n M pyenmeval/enmevaluate.py\n M tests/test7_tesis.py\n M utils/utils_rasters.py\n?? .audit_jsonl/\n?? pyenmeval/__pycache__/__init__.cpython-312.pyc\n?? pyenmeval/__pycache__/__init__.cpython-314.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-311.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-312.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-314.pyc\n?? pyenmeval/__pycache__/enmevaluate.cpython-312.pyc\n?? pyenmeval/__pycache__/feature_generation.cpython-311.pyc\n?? pyenmeval/__pycache__/feature_generation.cpython-312.pyc\n?? pyenmeval/_",
+    "production_sha256": {
+      "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+      "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+      "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+      "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+      "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+      "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+      "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+      "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+      "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  "integrity_after": {
+    "production_sha256": {
+      "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+      "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+      "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+      "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+      "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+      "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+      "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+      "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+      "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unchanged": true
+  },
+  "no_destructive_ops": true,
+  "no_commits": true,
+  "toolchain": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "2.3.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "R": "4.4.2",
+    "glmnet": "4.1.10",
+    "libPaths": "C:/Users/gomez/AppData/Local/R/win-library/4.4;C:/Program Files/R/R-4.4.2/library"
+  },
+  "c17_c19_verified": true
+}

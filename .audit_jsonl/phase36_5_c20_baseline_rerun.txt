@@ -1,0 +1,34 @@
+{
+ "lmax_counts": {
+  "MATCH": 14,
+  "DIVERGENT": 8
+ },
+ "grid_counts": {
+  "MATCH_TOTAL": 3,
+  "DIVERGENT_AT_LAMBDA_MAX": 8,
+  "PREFIX_MATCH_R_EARLY_STOP": 11
+ },
+ "explicit": {
+  "bitwise": true,
+  "n": 49
+ },
+ "maxnet_grid": {
+  "bit_exact": true,
+  "max_rel": 0.0
+ },
+ "inf": {
+  "nan": 1,
+  "raised": null
+ },
+ "none": {
+  "raised": null
+ }
+}
+H/B null=0.5827 free=5.521e-06 fglm=6.864201251399042e-09 t12=5.504531846878708e-06
+H/C null=0.5858 free=0.007292 fglm=5.327236795328694e-09 t12=None
+H/E null=0.5991 free=3.469e-06 fglm=None t12=None
+H/Epos null=0.5991 free=3.469e-06 fglm=6.332849524520584e-09 t12=None
+C15/B null=0.7098 free=1.332e-05 fglm=5.961501728933081e-10 t12=1.331467135091249e-05
+C15/C null=0.8629 free=4.972e-05 fglm=4.437798183165627e-09 t12=None
+C15/E null=0.3193 free=4.886e-06 fglm=None t12=None
+C15/Epos null=0.3193 free=4.886e-06 fglm=2.01688467286413e-09 t12=None

@@ -1,0 +1,15 @@
+{
+ "file": ".audit_jsonl/phase36_5_c22_lambda_max_correction.json",
+ "bytes": 31278,
+ "sha256": "C4C586E42B50B1BC08263DD3F61A3057F94565F53925366FD4108F9833C609CE",
+ "n_checks": 33,
+ "n_failed": 0,
+ "failed": [],
+ "all_passed": true,
+ "live_recomputed_lambda_max": {
+  "H/B": 0.0004070342858753024,
+  "H/C": 0.00040415815369889893,
+  "C15/E": 0.12735568363879216
+ },
+ "live_bad_22": []
+}

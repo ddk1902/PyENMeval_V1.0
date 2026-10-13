@@ -1,0 +1,15 @@
+RC=0
+OUT:
+H/B thr=1e-10 lam1=0.00040703209308399422 K=82 npasses=100001 jerr=-83
+H/C thr=1e-10 lam1=Inf K=1 npasses=100001 jerr=-1
+C15/E thr=1e-10 lam1=0.1273550615626392 K=68 npasses=4832 jerr=0
+done
+
+ERR:
+Warning message:
+package 'Matrix' was built under R version 4.4.3 
+Warning messages:
+1: from glmnet C++ code (error code -83); Convergence for 83th lambda value not reached after maxit=100000 iterations; solutions for larger lambdas returned 
+2: from glmnet C++ code (error code -1); Convergence for 1th lambda value not reached after maxit=100000 iterations; solutions for larger lambdas returned 
+3: In getcoef(fit, nvars, nx, vnames) :
+  an empty model has been returned; probably a convergence issue

@@ -1,0 +1,194 @@
+{
+  "phase": "36.5-C20",
+  "title": "Instrumentacion experimental de glmnet para determinar lambda_max",
+  "status": "EXECUTED",
+  "state": "PARTIALLY_OBSERVED",
+  "production_files_modified": false,
+  "global_equivalence_claim": false,
+  "integrity_before": {
+    "head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+    "status_truncated": " M pyenmeval/__pycache__/enmevaluate.cpython-311.pyc\n M pyenmeval/enmevaluate.py\n M tests/test7_tesis.py\n M utils/utils_rasters.py\n?? .audit_jsonl/\n?? pyenmeval/__pycache__/__init__.cpython-312.pyc\n?? pyenmeval/__pycache__/__init__.cpython-314.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-311.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-312.pyc\n?? pyenmeval/__pycache__/_glmnet_l1_cd.cpython-314.pyc\n?? pyenmeval/__pycache__/enmevaluate.cpython-312.pyc\n?? pyenmeval/__pycache__/feature_generation.cpython-311.pyc\n?? pyenmeval/__pycache__/feature_generation.cpython-312.pyc\n?? pyenmeval/_",
+    "production_sha256": {
+      "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+      "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+      "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+      "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+      "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+      "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+      "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+      "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+      "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  "integrity_after": {
+    "production_sha256": {
+      "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+      "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+      "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+      "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+      "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+      "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+      "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+      "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+      "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unchanged": true
+  },
+  "no_destructive_ops": true,
+  "no_commits": true,
+  "toolchain": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "2.3.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "R": "4.4.2",
+    "glmnet": "4.1.10",
+    "libPaths": "C:/Users/gomez/AppData/Local/R/win-library/4.4;C:/Program Files/R/R-4.4.2/library"
+  },
+  "c17_c19_verified": true,
+  "source": {
+    "tarball_url": "https://cran.r-project.org/src/contrib/Archive/glmnet/glmnet_4.1-10.tar.gz",
+    "tarball_sha256": "89A4B5844850B27E87E879A19BD20ED7F1D9F555ADC94A8E88935C52677F2E9C",
+    "pristine_copy": ".audit_jsonl/phase36_5_c20_src/glmnet",
+    "instrumented_copy": null,
+    "files": {
+      "normalize_penalty": "src/glmnetpp/include/glmnetpp_bits/elnet_driver/base.hpp L10-14: vq=max(vq,0); vq*=n/vq.sum()",
+      "lambda_max": "src/glmnetpp/include/glmnetpp_bits/elnet_path/base.hpp L266-272: solo m==1, salta ju==0/vp<=0, alm0=max|g|/vp/max(beta,1e-3)",
+      "m0_big": "misma L264: m==0 alm=big=9.9e35 (glmnet.control.R L48)",
+      "free_path": "elnet_point/base.hpp L175-183 IRLS + L150-164 WLS-CD; update_beta internal/base.hpp L50-68 (vp=0 -> sin shrinkage); update_intercept L72-86",
+      "construct_null": "elnet_point/internal/binomial_base.hpp L308-382: solo intercepto nulo, thr=thresh*dev0 L376",
+      "convergence": "elnet_point/internal/base.hpp L275-276: has_converged=dlx<thr; base.hpp L44-46 dlx=max(xv*d*d)",
+      "R_flow": "R/glmnet.R: Inf->exclude+pf=1, vp crudo a C++; lambda NULL->flmin+ulam dummy; fix.lam R/fix.lam.R L1-7",
+      "isd_intr": "driver/binomial.hpp L303 standardize_t::eval; construct usa intr (L330-332 binomial_base)"
+    }
+  },
+  "baseline_reproduced": [
+    {
+      "case": "H/B",
+      "desc": "un factor cero",
+      "R_lmax": 0.0004070342858753026,
+      "py_lmax": 0.0006442181328548749,
+      "rel": 0.5827122068341805,
+      "class": "DIVERGENT",
+      "first_div_m": 0,
+      "ref_sha": "5A23D1D8B9F3BA21D7BFD48DD520DC2F58F4DE1BFAE0999BEEDF5B406703A2CD",
+      "rec_sha": "5A23D1D8B9F3BA21D7BFD48DD520DC2F58F4DE1BFAE0999BEEDF5B406703A2CD",
+      "sha_ok": true,
+      "c17_rel": 0.5827122068341805,
+      "c17_class": "DIVERGENT"
+    },
+    {
+      "case": "H/C",
+      "desc": "varios factores cero",
+      "R_lmax": 0.00040415815369889866,
+      "py_lmax": 0.0006409144501222858,
+      "rel": 0.5858011133922901,
+      "class": "DIVERGENT",
+      "first_div_m": 0,
+      "ref_sha": "D08209A22F40C79344847FD87069B42E1B9EDE4B6E8A310A26FF7057640166FA",
+      "rec_sha": "D08209A22F40C79344847FD87069B42E1B9EDE4B6E8A310A26FF7057640166FA",
+      "sha_ok": true,
+      "c17_rel": 0.5858011133922901,
+      "c17_class": "DIVERGENT"
+    },
+    {
+      "case": "C15/E",
+      "desc": "libre + no-uniforme",
+      "R_lmax": 0.12735568363879216,
+      "py_lmax": 0.16801908372076244,
+      "rel": 0.3192900302533835,
+      "class": "DIVERGENT",
+      "first_div_m": 0,
+      "ref_sha": "53526685E07EC0D461187557C02B8D5EFF193A0E940932A7D4EEFD9B5D033006",
+      "rec_sha": "53526685E07EC0D461187557C02B8D5EFF193A0E940932A7D4EEFD9B5D033006",
+      "sha_ok": true,
+      "c17_rel": 0.3192900302533835,
+      "c17_class": "DIVERGENT"
+    }
+  ],
+  "traces": {
+    "method": "caja-negra via API instalada (lambda=big/exacta, thresh t12); sin recompilar ni tocar instalacion",
+    "D1_big": {
+      "lambda": [
+        9.9e+35
+      ],
+      "a0": -8.859129184875751,
+      "beta0": 3.655533783058485,
+      "npasses": 30,
+      "jerr": 0,
+      "lmax_recon_rel": 6.86e-09,
+      "class": "NRD"
+    },
+    "D2_exact": {
+      "maxdiff_beta": 0.0,
+      "maxdiff_a0": 0.0,
+      "verdict": "bitwise path reproducible con lambda exacta",
+      "npasses": 12602
+    },
+    "D3_t12": {
+      "lam1": 0.00040703204534211324,
+      "rel_vs_auto": 5.5e-06,
+      "K": 73,
+      "npasses": 100001,
+      "jerr": -74,
+      "note": "no-convergencia en m=73; lam1 valido como referencia nueva"
+    },
+    "per_pass_trace": "BLOCKED: sin acceso a CD interno sin recompilar (dlx/beta por pasada no expuestos)"
+  },
+  "H": {
+    "H1_norm": {
+      "verdict": "REJECTED",
+      "why": "vp=pf*p/sum(pf) confirmada en fuente y controles; no explica 0.32-0.86"
+    },
+    "H2_free": {
+      "verdict": "SUPPORTED_MECHANISM",
+      "why": "m=0 alm=big ejecuta CD libre; big/huge reconstruyen lam1 en NRD 6.9e-09"
+    },
+    "H3_grad": {
+      "verdict": "SUPPORTED",
+      "why": "lam1 usa gradiente post-m0, no nulo (fuente L266-269 + reconstruccion)"
+    },
+    "H4_thresh": {
+      "verdict": "SUPPORTED_RESIDUAL",
+      "why": "t12 mueve lam1 5.5e-06; residuo NRD finito coherente con CD truncado a thresh"
+    },
+    "H5_late": {
+      "verdict": "REJECTED",
+      "why": "primera divergencia m=0; path con lambda exacta bitwise"
+    }
+  },
+  "evidence_levels": {
+    "OBSERVED_IN_SOURCE": [
+      "normalizacion",
+      "skip vp<=0/ju==0",
+      "m0 big",
+      "formula lam1",
+      "CD libre con vp=0",
+      "thresh*dev0",
+      "fix.lam"
+    ],
+    "OBSERVED_AT_RUNTIME": [
+      "baseline 3 focos",
+      "D1 big NRD",
+      "D2 exact bitwise",
+      "D3 t12 + jerr -74"
+    ],
+    "INFERRED": [
+      "residuo finito por CD truncado"
+    ],
+    "NOT_DETERMINED": [
+      "traza por pasada del CD en m=0",
+      "valor cerrado a thresh=1e-7"
+    ]
+  },
+  "limits_blocked": [
+    "traza interna por pasada (requiere recompilar; no hecho)",
+    "nuevas configs alpha/intercept/standardize/pesos",
+    "equivalencia global"
+  ],
+  "recommendation": "Siguiente minimo: compilar copia aislada con solo-lectura de traza (dlx, beta libre, grad) o pedir dump de dev por lambda; NO abrir correctiva hasta valor exacto.",
+  "artifacts_prefix": "phase36_5_c20_"
+}

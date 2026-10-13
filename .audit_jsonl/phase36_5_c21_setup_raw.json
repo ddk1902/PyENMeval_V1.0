@@ -1,0 +1,56 @@
+{
+  "head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+  "prod": {
+    "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+    "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+    "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+    "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+    "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+    "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+    "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+    "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+    "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "py": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.3.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "tools": {
+    "gcc": null,
+    "g++": null,
+    "make": null,
+    "cmake": null,
+    "R": null,
+    "Rscript_path_exists": true,
+    "rtools_dirs": [],
+    "R_version": {
+      "code": 0,
+      "out": "Rscript (R) version 4.4.2 (2024-10-31)\n",
+      "err": ""
+    },
+    "R_pkg": {
+      "code": 0,
+      "out": "4.4.2|4.1.10",
+      "err": ""
+    },
+    "R_cc": {
+      "code": 0,
+      "out": "x86_64-w64-mingw32 |  | C:\\RBuildTools\\4.4/x86_64-w64-mingw32.static.posix/bin;C:\\RBuildTools\\4.4/usr/bin;c:\\Users\\gomez\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;c:\\Users\\gomez\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\copilotCli;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files\\Microsoft MPI\\Bin\\;C:\\Program Files (x86)\\VMware\\VMware Workstation\\bin\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\nodejs\\;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn\\;C:\\Program Files\\Zero Install;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Inkscape\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Users\\gomez\\AppData\\Local\\hermes\\bin;C:\\Users\\gomez\\.pi\\agent\\bin;C:\\Users\\gomez\\AppData\\Local\\pi-node\\current;C:\\Users\\gomez\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files\\Microsoft MPI\\Bin\\;C:\\Program Files (x86)\\VMware\\VMware Workstation\\bin\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\nodejs\\;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn\\;C:\\Program Files\\Zero Install;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Inkscape\\bin;C:\\Program Files\\Git\\cmd;C:\\Users\\gomez\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\;C:\\Users\\gomez\\AppData\\Local\\Programs\\Python\\Python314\\;C:\\Users\\gomez\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\gomez\\AppData\\Roaming\\npm;C:\\Users\\gomez\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\gomez\\AppData\\Local\\Python\\bin;C:\\Users\\gomez\\.local\\bin;C:\\Users\\gomez\\AppData\\Local\\Programs\\Ollama;C:\\Users\\gomez\\.lmstudio\\bin;c:\\Users\\g",
+      "err": ""
+    },
+    "R_Rcpp": {
+      "code": 0,
+      "out": "1.0.14|0.3.4.0.2",
+      "err": ""
+    },
+    "R_Makeconf": {
+      "code": 3221225477,
+      "out": "",
+      "err": ""
+    }
+  },
+  "tarball_exists": true,
+  "tarball_sha256": "89A4B5844850B27E87E879A19BD20ED7F1D9F555ADC94A8E88935C52677F2E9C",
+  "tarball_size": 2419157
+}

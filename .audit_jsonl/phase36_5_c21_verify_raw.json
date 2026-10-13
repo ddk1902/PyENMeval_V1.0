@@ -1,0 +1,69 @@
+{
+ "git": {
+  "head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+  "status_prod_lines": 45
+ },
+ "production_sha256": {
+  "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+  "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+  "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+  "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+  "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+  "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+  "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+  "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+  "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+ },
+ "production_unchanged_vs_c20": true,
+ "pristine_manifest_n": 400,
+ "pristine_all_ok": true,
+ "pristine_mismatch": [],
+ "c21_n_files": 409,
+ "changed_source_files": [
+  "DESCRIPTION",
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp",
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp"
+ ],
+ "added_files_n": 9,
+ "added_files_sample": [
+  "src/RcppExports.o",
+  "src/coxnet5dpclean.o",
+  "src/elnet_exp.o",
+  "src/glmnet.dll",
+  "src/glmnet_init.o",
+  "src/internal.o",
+  "src/pb.o",
+  "src/pb_exp.o",
+  "src/wls_exp.o"
+ ],
+ "removed_files": [],
+ "diffs": {
+  "DESCRIPTION": {
+   "unified": "",
+   "n_added": 0,
+   "n_removed": 0
+  },
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp": {
+   "unified": "--- pristine/src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp\n+++ c21/src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp\n@@ -1,4 +1,7 @@\n #pragma once\n+#include <cstdio>\n+#include <cstdlib>\n+#include <type_traits>\n #include <glmnetpp_bits/util/macros.hpp>\n #include <glmnetpp_bits/util/exceptions.hpp>\n #include <glmnetpp_bits/elnet_point/traits.hpp>\n@@ -6,6 +9,17 @@\n #include <glmnetpp_bits/elnet_point/decl.hpp>\n \n namespace glmnetpp {\n+\n+/*\n+ * C21 (instrumentacion solo-lectura): detecta si beta(k) es escalar\n+ * (two-class) para poder volcarlo; en multi-clase es una expresion Eigen.\n+ */\n+template <class T, class = void>\n+struct c21_scalar_beta : std::false_type {};\n+template <class T>\n+struct c21_scalar_beta<T, std::void_t<decltype(std::declval<const T&>().beta(0))>>\n+    : std::is_convertible<decltype(std::declval<const T&>().beta(0)), double> {};\n+\n \n /*\n  * Common CRTP base class for all point-solvers.\n@@ -53,6 +67,21 @@\n                         );\n                 });\n         this->update_intercept();\n+        { const char* _c21f = std::getenv(\"GLMNET_C21_TRACE\");\n+          if (_c21f) { FILE* _c21fh = std::fopen(_c21f, \"a\");\n+            if (_c21fh) {\n+              std::fprintf(_c21fh,\n+                \"C21PASS nlp=%d dlx=%.17g thr=%.17g conv=%d nin=%d\",\n+                (int)this->passes(), (double)this->convg_measure(), (double)this->thresh(),\n+                (int)(this->has_converged() ? 1 : 0), (int)this->n_active());\n+              if constexpr (c21_scalar_beta<internal_t>::value) {\n+                for (index_t _k = 0; _k < (index_t)this->penalty().size(); ++_k) {\n+                  if (this->penalty()(_k) <= 0.0)\n+                    std::fprintf(_c21fh, \" bfree%d=%.17g\", (int)_k, (double)this->beta(_k));\n+                }\n+              }\n+              std::fprintf(_c21fh, \"\\n\");\n+              std::fclose(_c21fh); } } }\n         if (this->has_converged()) { \n             return util::if_else<do_kkt>(\n                     [this, &pack]() -> std::pair<bool, bool> { return {true, this->check_kkt(pack)}; },\n",
+   "n_added": 29,
+   "n_removed": 0
+  },
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp": {
+   "unified": "--- pristine/src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp\n+++ c21/src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp\n@@ -1,5 +1,7 @@\n #pragma once\n #include <cmath>\n+#include <cstdio>\n+#include <cstdlib>\n #include <utility>\n #include <glmnetpp_bits/util/macros.hpp>\n #include <glmnetpp_bits/elnet_point/internal/decl.hpp>\n@@ -122,6 +124,18 @@\n \n         state_t state = base_t::update_irls_invariants(predict_f);\n         if (state == state_t::break_) return state_t::break_;\n+        { const char* _c21f = std::getenv(\"GLMNET_C21_TRACE\");\n+          if (_c21f) { FILE* _c21fh = std::fopen(_c21f, \"a\");\n+            if (_c21fh) { std::fprintf(_c21fh, \"C21IRLS m=%d alm=%.17g alm0=%.17g b0=%.17g dev=%.17g nlp=%d\",\n+              (int)pack.m, (double)pack.alm, (double)pack.alm0,\n+              (double)this->intercept(), (double)this->deviance(), (int)this->passes());\n+              for (index_t _k = 0; _k < (index_t)this->penalty().size(); ++_k) {\n+                if (this->penalty()(_k) <= 0.0)\n+                  std::fprintf(_c21fh, \" free%d=%.17g gfree%d=%.17g\",\n+                    (int)_k, (double)this->beta(_k), (int)_k, (double)this->compute_grad(_k));\n+              }\n+              std::fprintf(_c21fh, \"\\n\");\n+              std::fclose(_c21fh); } } }\n \n         auto grad_f = [&](index_t k) { return this->compute_grad(k); };\n         return base_t::update_irls_strong_set(grad_f, pack.l1_regul());\n",
+   "n_added": 14,
+   "n_removed": 0
+  }
+ },
+ "hashes": {
+  "pristine_binomial_two_class_hpp": "2CB19255B4785D8B9FF1471FD159A93EFC26A1E43764E13A94E83E6405C2D2A2",
+  "c21_binomial_two_class_hpp": "1A1C6E5CB0AD4B2ADB13E8EB60D2A4716692DFCCCE18C6C9FCBB807BDE477152",
+  "pristine_DESCRIPTION": "750879FA903CA2B9F6FA5117492402FFA818976AFCA9DDFEB0525F3ACBDC3C03",
+  "c21_DESCRIPTION": "7FFB8EBA14682F7BA007572C1968D20576B22B80766BE24C623514147DB9A0C2",
+  "c21_DLL_src": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19",
+  "c21_DLL_installed": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19",
+  "normal_R_glmnet_DLL": "16E5EDB387D5D00BF8C6C2D03EE53D19509A5EBBD2517A4AC9A7DC4E7541BD7E"
+ },
+ "tarball_sha256": "89A4B5844850B27E87E879A19BD20ED7F1D9F555ADC94A8E88935C52677F2E9C"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "case": "H/B",
+    "desc": "un factor cero",
+    "R_lmax": 0.0004070342858753026,
+    "py_lmax": 0.0006442181328548749,
+    "rel": 0.5827122068341805,
+    "class": "DIVERGENT",
+    "first_div_m": 0,
+    "ref_sha": "5A23D1D8B9F3BA21D7BFD48DD520DC2F58F4DE1BFAE0999BEEDF5B406703A2CD",
+    "rec_sha": "5A23D1D8B9F3BA21D7BFD48DD520DC2F58F4DE1BFAE0999BEEDF5B406703A2CD",
+    "sha_ok": true,
+    "c17_rel": 0.5827122068341805,
+    "c17_class": "DIVERGENT"
+  },
+  {
+    "case": "H/C",
+    "desc": "varios factores cero",
+    "R_lmax": 0.00040415815369889866,
+    "py_lmax": 0.0006409144501222858,
+    "rel": 0.5858011133922901,
+    "class": "DIVERGENT",
+    "first_div_m": 0,
+    "ref_sha": "D08209A22F40C79344847FD87069B42E1B9EDE4B6E8A310A26FF7057640166FA",
+    "rec_sha": "D08209A22F40C79344847FD87069B42E1B9EDE4B6E8A310A26FF7057640166FA",
+    "sha_ok": true,
+    "c17_rel": 0.5858011133922901,
+    "c17_class": "DIVERGENT"
+  },
+  {
+    "case": "C15/E",
+    "desc": "libre + no-uniforme",
+    "R_lmax": 0.12735568363879216,
+    "py_lmax": 0.16801908372076244,
+    "rel": 0.3192900302533835,
+    "class": "DIVERGENT",
+    "first_div_m": 0,
+    "ref_sha": "53526685E07EC0D461187557C02B8D5EFF193A0E940932A7D4EEFD9B5D033006",
+    "rec_sha": "53526685E07EC0D461187557C02B8D5EFF193A0E940932A7D4EEFD9B5D033006",
+    "sha_ok": true,
+    "c17_rel": 0.3192900302533835,
+    "c17_class": "DIVERGENT"
+  }
+]

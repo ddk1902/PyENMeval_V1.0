@@ -1,0 +1,12 @@
+RC=0
+OUT:
+pkg=4.1.10 lib=C:/Users/gomez/AppData/Local/R/win-library/4.4/glmnet dll=x 
+H/B lam1=0.00040703428587530262 K=100 npasses=12602 jerr=0
+H/C lam1=0.00040415815369889866 K=100 npasses=17190 jerr=0
+C15/E lam1=0.12735568363879216 K=69 npasses=1492 jerr=0
+C21-G done
+
+ERR:
+Warning messages:
+1: package 'glmnet' was built under R version 4.4.3 
+2: package 'Matrix' was built under R version 4.4.3 

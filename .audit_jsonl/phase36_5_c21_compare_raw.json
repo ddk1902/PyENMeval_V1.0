@@ -1,0 +1,32 @@
+{
+  "H/B": {
+    "K_orig": 100,
+    "K_inst": 100,
+    "K_ref": 100,
+    "maxdiff_inst_vs_orig": 0.0,
+    "maxdiff_inst_vs_ref": 0.0,
+    "bitwise_inst_vs_orig": true,
+    "bitwise_inst_vs_ref": true,
+    "trace_lines": 12819
+  },
+  "H/C": {
+    "K_orig": 100,
+    "K_inst": 100,
+    "K_ref": 100,
+    "maxdiff_inst_vs_orig": 0.0,
+    "maxdiff_inst_vs_ref": 0.0,
+    "bitwise_inst_vs_orig": true,
+    "bitwise_inst_vs_ref": true,
+    "trace_lines": 17409
+  },
+  "C15/E": {
+    "K_orig": 69,
+    "K_inst": 69,
+    "K_ref": 69,
+    "maxdiff_inst_vs_orig": 0.0,
+    "maxdiff_inst_vs_ref": 0.0,
+    "bitwise_inst_vs_orig": true,
+    "bitwise_inst_vs_ref": true,
+    "trace_lines": 1656
+  }
+}

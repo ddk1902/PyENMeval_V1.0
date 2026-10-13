@@ -1,0 +1,67 @@
+{
+ "phase": "36.5-C22",
+ "step": "3_diagnostico_previo_a_edicion",
+ "recorded_before_any_edit": true,
+ "integrity": {
+  "git_head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+  "matches_c21": true,
+  "production_11_hashes_match_c21": true,
+  "preexisting_modifications_present": ["pyenmeval/enmevaluate.py", "tests/test7_tesis.py", "utils/utils_rasters.py", "solver files untracked"],
+  "c22_artifacts_preexisting": false
+ },
+ "diagnosis": {
+  "where_lambda_max_is_computed": {
+   "function": "pyenmeval/_glmnet_l1_cd.py::compute_lambda_max (L332-353)",
+   "formula": "max_j |g_j|/vp_j / max(alpha,1e-3) sobre j con vp_j>0 (y ju)",
+   "formula_verdict": "CORRECT per C21 (elnet_path/base.hpp initialize_point L266-272). The FORMULA is not the defect."
+  },
+  "how_null_gradient_is_obtained": {
+   "path": "compute_null_state(std.Xs, y, w, has_intercept) -> NullState.grad = compute_gradient(Xs, r) with r = w*(y-q0), q0 = w@y, b0 = logit(q0)",
+   "used_by": "ONLY tests/test_phase36_4_glmnet_solver.py L219 and .audit_jsonl/*.py audit scripts"
+  },
+  "defect": "The gradient SOURCE is wrong, not the formula. Callers feed the NULL-model gradient (intercept-only). glmnet computes abs_grad() AFTER the m=0 big pass, where free columns (vp=0) have been fitted unpenalised.",
+  "weighted_centered_matrix": {
+   "producer": "weighted_standardize(X, w, intr, isd) -> StandardizeResult.Xs",
+   "with_isd_False": "Xs = X - xm  where xm_j = sum_i w_i X_ij  (weighted-centered, NOT scaled)",
+   "equivalence_to_c21": "C21's winning variant 'X_wcentered' == X - (wn @ X) == std.Xs with isd=False. Identical object."
+  },
+  "what_is_m0_state": {
+   "in_glmnet": "initialize_point(m=0) sets alm=big=9.9e35 (glmnet.control.R L48); CD runs with l1=alm*alpha huge so every penalised coord soft-thresholds to 0, while vp=0 coords are unpenalised; intercept is updated normally; loop exits by KKT.",
+   "reachable_in_production": "YES. GlmnetL1CD.fit(X, y, [9.9e35], ...) reproduces it. Verified bitwise vs the C21 instrumented trace: abs delta b0 = 0.0 in 3/3 cases; free coef delta <= 6.6e-14; npasses 30/4276/13 identical."
+  },
+  "applicable_transforms": {
+   "weights": "w = wraw/sum(wraw) (already the solver convention)",
+   "penalty_factor": "vp = pf*p/sum(pf) via normalize_penalty_factors (unchanged)",
+   "alpha": "divide by max(alpha,1e-3) (unchanged)",
+   "standardize": "the internal matrix must be the one the SOLVER uses (isd=self.standardize), so lambda stays on glmnet's internal scale",
+   "intercept": "passed through; with intercept=False glmnet construct uses q0=0.5, b0=0.0 (C13)"
+  },
+  "call_sites": {
+   "production_code": "NONE. compute_lambda_max is exported but called only by tests and audit scripts (confirms C17/F1). GlmnetL1CD.fit REQUIRES explicit lambdas; MaxNetModel only auto-generates the maxnet 0.1.4 grid via make_maxnet_lambda_grid, which does NOT use lambda_max.",
+   "consequence": "The correction cannot regress any production fit path. Risk is confined to the primitive and its test/audit callers."
+  }
+ },
+ "corrective_strategy": {
+  "choice": "ADDITIVE. Add one new public function implementing the C21 recipe end-to-end; leave compute_lambda_max's formula and signature untouched (it is already correct and is covered by test_l2_lambda_max_formula).",
+  "rejected_alternative": "Making compute_lambda_max itself perform the m=0 fit would require changing its public signature to accept X/y/w/pf, breaking existing callers and tests. Rejected per scope rule 4 (do not widen scope if a public interface must change).",
+  "files_to_modify": ["pyenmeval/_glmnet_l1_cd.py"],
+  "changes": [
+   "add compute_lambda_max_post_m0(...) -> (lambda_max, diagnostics)",
+   "add its name to __all__",
+   "docstring-only note on compute_lambda_max stating the gradient must be the post-m0 one"
+  ],
+  "no_change_to": [
+   "compute_lambda_max formula/behaviour",
+   "make_lambda_sequence",
+   "make_maxnet_lambda_grid / maxnet grid",
+   "GlmnetL1CD.fit explicit-lambda path",
+   "lambdas=None policy (no new auto route added)",
+   "penalty_factor=Inf handling",
+   "tolerances"
+  ]
+ },
+ "pre_existing_gaps_documented_not_fixed": {
+  "penalty_factor_Inf": "normalize_penalty_factors([inf,1,1,1],4) currently yields [nan,0,0,0] with a RuntimeWarning instead of raising. This is PRE-EXISTING and outside the lambda_max defect; C22 will not alter it (scope rule 11) but will verify it is unchanged.",
+  "GlmnetL1CD_fit_None": "fit(X,y,None) does not raise: np.asarray(None,dtype=float) -> array(nan), size 1, so the empty/positivity/diff guards all pass. PRE-EXISTING. C22 must verify this behaviour is unchanged (requirement 6: must not silently become valid BY ACCIDENT)."
+ }
+}

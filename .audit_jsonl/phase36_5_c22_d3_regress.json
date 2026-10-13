@@ -1,0 +1,68 @@
+{
+ "explicit_lambda": {
+  "H_B": {
+   "lambda_bitwise_vs_input_grid": true,
+   "lambda_max_abs_delta": 0.0,
+   "beta_bitwise_repeat": true,
+   "a0_bitwise_repeat": true,
+   "npasses": 12602,
+   "converged": true,
+   "K": 100
+  },
+  "C15_E": {
+   "lambda_bitwise_vs_input_grid": true,
+   "lambda_max_abs_delta": 0.0,
+   "beta_bitwise_repeat": true,
+   "a0_bitwise_repeat": true,
+   "npasses": 1493,
+   "converged": true,
+   "K": 69
+  }
+ },
+ "maxnet_grid": {
+  "K_new": 200,
+  "K_pre": 200,
+  "max_rel_vs_primitive": 0.0,
+  "bitwise_vs_pre_edit_primitive": true,
+  "selected_lambda_index": 199,
+  "selected_lambda": 0.0021008403361344537
+ },
+ "guards": {
+  "penalty_factor_Inf": {
+   "vp_post": [
+    "nan",
+    "0.0",
+    "0.0",
+    "0.0"
+   ],
+   "vp_pre": [
+    "nan",
+    "0.0",
+    "0.0",
+    "0.0"
+   ],
+   "unchanged_vs_pre_edit": true,
+   "n_nan": 1,
+   "status": "PRE-EXISTING: produces NaN instead of raising. NOT altered by C22."
+  },
+  "fit_None_pre": {
+   "raised": null
+  },
+  "fit_None_post": {
+   "raised": null
+  },
+  "MaxNet_lambdas_None_no_grid": {
+   "raised": "ValueError",
+   "msg": "solver='glmnet' requiere 'lambdas' explicitos. La politica de generacion/selecci"
+  },
+  "MaxNet_lambdas_None_grid_false_explicit": {
+   "raised": "ValueError",
+   "msg": "solver='glmnet' requiere 'lambdas' explicitos. La politica de generacion/selecci"
+  },
+  "post_m0_all_free_rejected": {
+   "raised": "ValueError",
+   "msg": "penalty_factor debe sumar un valor positivo."
+  },
+  "fit_None_unchanged": true
+ }
+}

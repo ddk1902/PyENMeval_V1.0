@@ -1,0 +1,67 @@
+{
+ "H/B": {
+  "R_lambda1_reported": 0.0004070342858753026,
+  "lambda_max_glmnet_traced": 0.00040703428587530245,
+  "lambda_max_reconstructed": 0.0004070342858753024,
+  "recon_rel_vs_traced": 1.3318315067169263e-16,
+  "production_lambda_max": 0.0006442181328548748,
+  "production_rel_vs_R": 0.5827122068341802,
+  "recon_rel_vs_R": 5.327326026867703e-16,
+  "n_free_pf_zero": 1,
+  "free_indices": [
+   0
+  ],
+  "m0_free_coeffs_final": {
+   "0": 3.655533783058485
+  },
+  "m0_b0_final": -6.677190019162443,
+  "m0_cd_passes": 30,
+  "m1_alm_grid1": 0.00038853394939072173,
+  "alf": 0.9545484566618341,
+  "excluded_from_max": "variables con vp<=0 (pf=0): salto ju==0||vp<=0 en initialize_point"
+ },
+ "H/C": {
+  "R_lambda1_reported": 0.00040415815369889866,
+  "lambda_max_glmnet_traced": 0.00040415815369889904,
+  "lambda_max_reconstructed": 0.00040415815369889893,
+  "recon_rel_vs_traced": 2.6826185802829143e-16,
+  "production_lambda_max": 0.0006409144501222857,
+  "production_rel_vs_R": 0.5858011133922899,
+  "recon_rel_vs_R": 6.706546450707292e-16,
+  "n_free_pf_zero": 2,
+  "free_indices": [
+   0,
+   1
+  ],
+  "m0_free_coeffs_final": {
+   "0": -12.395511981775918,
+   "1": 15.747923362341671
+  },
+  "m0_b0_final": -6.668728151578988,
+  "m0_cd_passes": 4276,
+  "m1_alm_grid1": 0.0003857885418605804,
+  "alf": 0.9545484566618341,
+  "excluded_from_max": "variables con vp<=0 (pf=0): salto ju==0||vp<=0 en initialize_point"
+ },
+ "C15/E": {
+  "R_lambda1_reported": 0.12735568363879216,
+  "lambda_max_glmnet_traced": 0.12735568363879213,
+  "lambda_max_reconstructed": 0.12735568363879216,
+  "recon_rel_vs_traced": 2.1793747104644064e-16,
+  "production_lambda_max": 0.16801908372076244,
+  "production_rel_vs_R": 0.3192900302533835,
+  "recon_rel_vs_R": 0.0,
+  "n_free_pf_zero": 1,
+  "free_indices": [
+   0
+  ],
+  "m0_free_coeffs_final": {
+   "0": 0.9835905770672854
+  },
+  "m0_b0_final": -1.102654215116822,
+  "m0_cd_passes": 13,
+  "m1_alm_grid1": 0.11604175571129416,
+  "alf": 0.9111627561154892,
+  "excluded_from_max": "variables con vp<=0 (pf=0): salto ju==0||vp<=0 en initialize_point"
+ }
+}

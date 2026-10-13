@@ -1,0 +1,47 @@
+{
+ "H/B": {
+  "K_t10_orig": 82,
+  "K_t10_inst": 82,
+  "lambda_bitwise": true,
+  "beta_bitwise": true,
+  "a0_bitwise": true,
+  "maxdiff_lambda": 0.0,
+  "maxdiff_beta": 0.0,
+  "maxdiff_a0": 0.0,
+  "lam1_t10": 0.0004070320930839942,
+  "lam1_t1e7": 0.0004070342858753026,
+  "lam1_rel_t10_vs_t1e7": 5.387239808751241e-06,
+  "K_t1e7": 100,
+  "trace_lines_inst_t10": 100255
+ },
+ "H/C": {
+  "K_t10_orig": 1,
+  "K_t10_inst": 1,
+  "lambda_bitwise": true,
+  "beta_bitwise": true,
+  "a0_bitwise": true,
+  "maxdiff_lambda": NaN,
+  "maxdiff_beta": 0.0,
+  "maxdiff_a0": 0.0,
+  "lam1_t10": Infinity,
+  "lam1_t1e7": 0.00040415815369889866,
+  "lam1_rel_t10_vs_t1e7": Infinity,
+  "K_t1e7": 100,
+  "trace_lines_inst_t10": 100003
+ },
+ "C15/E": {
+  "K_t10_orig": 68,
+  "K_t10_inst": 68,
+  "lambda_bitwise": true,
+  "beta_bitwise": true,
+  "a0_bitwise": true,
+  "maxdiff_lambda": 0.0,
+  "maxdiff_beta": 0.0,
+  "maxdiff_a0": 0.0,
+  "lam1_t10": 0.1273550615626392,
+  "lam1_t1e7": 0.12735568363879216,
+  "lam1_rel_t10_vs_t1e7": 4.8845574471185364e-06,
+  "K_t1e7": 69,
+  "trace_lines_inst_t10": 5031
+ }
+}

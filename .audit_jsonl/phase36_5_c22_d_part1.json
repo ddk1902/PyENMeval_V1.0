@@ -1,0 +1,82 @@
+{
+ "focused": {
+  "H/B": {
+   "lambda_max": 0.0004070342858753024,
+   "R_lambda1": 0.0004070342858753026,
+   "rel": 5.327326026867703e-16,
+   "grid_max_rel": 5.202771175119196e-15,
+   "d_beta_path": 1.2434497875801753e-13,
+   "d_a0_path": 1.5631940186722204e-13,
+   "d_eta_path": 8.881784197001252e-14,
+   "n_support_match": 90,
+   "npasses_py": 12602,
+   "converged": true,
+   "m0_passes": 30,
+   "m0_converged": true,
+   "free_indices": [
+    0
+   ],
+   "free_coef_m0": {
+    "0": 3.6555337830584835
+   }
+  },
+  "H/C": {
+   "lambda_max": 0.00040415815369889893,
+   "R_lambda1": 0.00040415815369889866,
+   "rel": 6.706546450707292e-16,
+   "grid_max_rel": 6.801831286806854e-15,
+   "d_beta_path": 7.334677059298184,
+   "d_a0_path": 0.24834585466199854,
+   "d_eta_path": 0.5294732845503614,
+   "n_support_match": 77,
+   "npasses_py": 17019,
+   "converged": true,
+   "m0_passes": 4276,
+   "m0_converged": true,
+   "free_indices": [
+    0,
+    1
+   ],
+   "free_coef_m0": {
+    "0": -12.395511981775984,
+    "1": 15.747923362341728
+   }
+  },
+  "C15/E": {
+   "lambda_max": 0.12735568363879216,
+   "R_lambda1": 0.12735568363879216,
+   "rel": 0.0,
+   "grid_max_rel": 1.5805877063046358e-15,
+   "d_beta_path": 4.0032175170456874e-05,
+   "d_a0_path": 6.776376471395729e-06,
+   "d_eta_path": 9.056158280307258e-05,
+   "n_support_match": 69,
+   "npasses_py": 1493,
+   "converged": true,
+   "m0_passes": 13,
+   "m0_converged": true,
+   "free_indices": [
+    0
+   ],
+   "free_coef_m0": {
+    "0": 0.9835905770672854
+   }
+  },
+  "C15/Dpos_all_positive": {
+   "n_free_pf0": 0,
+   "lambda_max": 0.26153471837712855,
+   "R_lambda1": 0.26153471837712855,
+   "rel": 0.0,
+   "m0_passes": 1
+  },
+  "H_B_intercept_standardize_variants": {
+   "intercept=True,standardize=False": 0.0004070342858753024,
+   "intercept=True,standardize=True": 0.0016359869348849727,
+   "intercept=False,standardize=False": 0.04797868121565602,
+   "intercept=False,standardize=True": 0.20735422092865316
+  }
+ },
+ "explicit_lambda": {},
+ "maxnet_grid": {},
+ "guards": {}
+}

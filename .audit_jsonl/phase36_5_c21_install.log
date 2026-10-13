@@ -1,0 +1,31 @@
+RC=0
+STDOUT:
+files 'DESCRIPTION', 'src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp' have the wrong MD5 checksums
+make: Nothing to be done for 'all'.
+Warning message:
+package 'Matrix' was built under R version 4.4.3 
+Warning: package 'Matrix' was built under R version 4.4.3
+Warning: package 'Matrix' was built under R version 4.4.3
+
+STDERR:
+* installing *source* package 'glmnet' ...
+** using staged installation
+** libs
+using C compiler: 'gcc.exe (GCC) 13.3.0'
+using Fortran compiler: 'GNU Fortran (GCC) 13.3.0'
+using C++ compiler: 'G__~1.EXE (GCC) 13.3.0'
+using C++17
+installing to C:/Users/gomez/PyENMeval_V1.0/.audit_jsonl/phase36_5_c21_Rlib/00LOCK-glmnet-c21/00new/glmnet/libs/x64
+** R
+** data
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (glmnet)

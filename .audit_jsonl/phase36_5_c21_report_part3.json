@@ -1,0 +1,551 @@
+{
+ "phase": "36.5-C21",
+ "title": "Instrumentacion aislada de glmnet 4.1.10: coordinate descent interno y lambda_max con penalty.factor=0",
+ "status": "EXECUTED",
+ "state": "EVIDENCE_OBTAINED",
+ "production_files_modified": false,
+ "global_equivalence_claim": false,
+ "no_destructive_ops": true,
+ "no_commits": true,
+ "objective": "Determinar como calcula glmnet 4.1.10 lambda_max cuando penalty.factor=0, cerrando las dos observaciones pendientes de C20: traza por pasada del CD y valor exacto a thresh=1e-7.",
+ "integrity_before": {
+  "git_head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+  "production_sha256": {
+   "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+   "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+   "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+   "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+   "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+   "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+   "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+   "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+   "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+   "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+   "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "pristine_copy_root": ".audit_jsonl/phase36_5_c20_src/glmnet",
+  "pristine_files": 400,
+  "normal_R_glmnet_DLL_sha256": "16E5EDB387D5D00BF8C6C2D03EE53D19509A5EBBD2517A4AC9A7DC4E7541BD7E",
+  "tarball": "https://cran.r-project.org/src/contrib/Archive/glmnet/glmnet_4.1-10.tar.gz",
+  "tarball_sha256": "89A4B5844850B27E87E879A19BD20ED7F1D9F555ADC94A8E88935C52677F2E9C"
+ },
+ "integrity_after": {
+  "git_head": "011ddf65488f0297e7ffc480c2c9417a711363b1",
+  "production_sha256": {
+   "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+   "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+   "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+   "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+   "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+   "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+   "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+   "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+   "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+   "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+   "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "production_unchanged": true,
+  "pristine_copy_all_files_match_manifest": true,
+  "pristine_mismatch": [],
+  "normal_R_glmnet_DLL_sha256": "16E5EDB387D5D00BF8C6C2D03EE53D19509A5EBBD2517A4AC9A7DC4E7541BD7E",
+  "normal_R_install_untouched": true,
+  "c1_c20_artifacts_overwritten": false
+ },
+ "versions_and_hashes": {
+  "R": "4.4.2",
+  "glmnet": "4.1.10",
+  "Rcpp": "1.0.14",
+  "RcppEigen": "0.3.4.0.2",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.3.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "compiler": "gcc.exe (GCC) 13.3.0",
+  "make": "GNU Make 4.4.1",
+  "CXX_std": "g++ -std=gnu++17",
+  "R_CMD_config_CC": "gcc",
+  "pristine_binomial_two_class_hpp_sha256": "2CB19255B4785D8B9FF1471FD159A93EFC26A1E43764E13A94E83E6405C2D2A2",
+  "instrumented_binomial_two_class_hpp_sha256": "1A1C6E5CB0AD4B2ADB13E8EB60D2A4716692DFCCCE18C6C9FCBB807BDE477152",
+  "instrumented_elnet_point_base_hpp_sha256": "33DEEC228713692144A47B66A50D2BC6432E41E6DE5AE030CC3395F2FFD84105",
+  "pristine_DESCRIPTION_sha256": "750879FA903CA2B9F6FA5117492402FFA818976AFCA9DDFEB0525F3ACBDC3C03",
+  "instrumented_DESCRIPTION_sha256": "7FFB8EBA14682F7BA007572C1968D20576B22B80766BE24C623514147DB9A0C2",
+  "instrumented_DLL_sha256": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19",
+  "isolated_Rlib_DLL_sha256": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19",
+  "normal_R_glmnet_DLL_sha256": "16E5EDB387D5D00BF8C6C2D03EE53D19509A5EBBD2517A4AC9A7DC4E7541BD7E"
+ },
+ "build_and_isolation": {
+  "method": "copia independiente del arbol pristino en phase36_5_c21_src/glmnet-c21; R CMD INSTALL --library=<Rlib aislada> con R_LIBS restringido. La corrida 'orig' resuelve glmnet en la biblioteca de usuario; la corrida 'inst' en la Rlib aislada.",
+  "isolated_library": ".audit_jsonl/phase36_5_c21_Rlib",
+  "isolation_evidence": {
+   "orig_lib": "C:/Users/gomez/AppData/Local/R/win-library/4.4/glmnet",
+   "inst_lib": "C:/Users/gomez/PyENMeval_V1.0/.audit_jsonl/phase36_5_c21_Rlib/glmnet",
+   "orig_DLL_sha256": "16E5EDB387D5D00BF8C6C2D03EE53D19509A5EBBD2517A4AC9A7DC4E7541BD7E",
+   "inst_DLL_sha256": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19",
+   "DLLs_differ": true,
+   "normal_R_DLL_unmodified_after_all_runs": true
+  },
+  "activation": "traza activada solo si existe la variable de entorno GLMNET_C21_TRACE",
+  "original_source_modified": false,
+  "global_tools_installed": false,
+  "instrumentation_kind": "exclusivamente observacional (getenv + fprintf)",
+  "math_operations_changed": false,
+  "execution_order_changed": false,
+  "convergence_conditions_changed": false,
+  "files_instrumented": [
+   "DESCRIPTION",
+   "src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp",
+   "src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp"
+  ],
+  "DESCRIPTION_note": "renombrada a glmnetC21 para la compilacion aislada y revertida a 'Package: glmnet'; el aislamiento lo provee R_LIBS, no el nombre.",
+  "risks_assessed": [
+   "I/O por pasada puede alterar tiempos pero no valores (verificado bitwise en 3/3 casos x2 umbrales).",
+   "fprintf con %.17g es round-trip exacto en IEEE754.",
+   "las lecturas (intercept/deviance/passes/convg_measure/thresh) no mutan estado.",
+   "reordenamiento del compilador: descartado por igualdad bitwise."
+  ],
+  "compile_attempts": [
+   {
+    "attempt": 1,
+    "result": "FAIL",
+    "cause": "pack.m/alm/alm0 no existen en PointConfigPack de multi-clase (gaussian/binomial multi_class)",
+    "fix": "restringir C21PASS a miembros garantizados: nlp, dlx, thr, conv, nin"
+   },
+   {
+    "attempt": 2,
+    "result": "OK",
+    "dll_sha256": "6E6C1094E0A2C2943C54074892C72A0E954AAAE5F7F33E7CFB77ED776E4FAC19"
+   }
+  ]
+ },
+ "instrumentation_diff": {
+  "DESCRIPTION": {
+   "unified": "",
+   "n_added": 0,
+   "n_removed": 0
+  },
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp": {
+   "unified": "--- pristine/src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp\n+++ c21/src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp\n@@ -1,4 +1,7 @@\n #pragma once\n+#include <cstdio>\n+#include <cstdlib>\n+#include <type_traits>\n #include <glmnetpp_bits/util/macros.hpp>\n #include <glmnetpp_bits/util/exceptions.hpp>\n #include <glmnetpp_bits/elnet_point/traits.hpp>\n@@ -6,6 +9,17 @@\n #include <glmnetpp_bits/elnet_point/decl.hpp>\n \n namespace glmnetpp {\n+\n+/*\n+ * C21 (instrumentacion solo-lectura): detecta si beta(k) es escalar\n+ * (two-class) para poder volcarlo; en multi-clase es una expresion Eigen.\n+ */\n+template <class T, class = void>\n+struct c21_scalar_beta : std::false_type {};\n+template <class T>\n+struct c21_scalar_beta<T, std::void_t<decltype(std::declval<const T&>().beta(0))>>\n+    : std::is_convertible<decltype(std::declval<const T&>().beta(0)), double> {};\n+\n \n /*\n  * Common CRTP base class for all point-solvers.\n@@ -53,6 +67,21 @@\n                         );\n                 });\n         this->update_intercept();\n+        { const char* _c21f = std::getenv(\"GLMNET_C21_TRACE\");\n+          if (_c21f) { FILE* _c21fh = std::fopen(_c21f, \"a\");\n+            if (_c21fh) {\n+              std::fprintf(_c21fh,\n+                \"C21PASS nlp=%d dlx=%.17g thr=%.17g conv=%d nin=%d\",\n+                (int)this->passes(), (double)this->convg_measure(), (double)this->thresh(),\n+                (int)(this->has_converged() ? 1 : 0), (int)this->n_active());\n+              if constexpr (c21_scalar_beta<internal_t>::value) {\n+                for (index_t _k = 0; _k < (index_t)this->penalty().size(); ++_k) {\n+                  if (this->penalty()(_k) <= 0.0)\n+                    std::fprintf(_c21fh, \" bfree%d=%.17g\", (int)_k, (double)this->beta(_k));\n+                }\n+              }\n+              std::fprintf(_c21fh, \"\\n\");\n+              std::fclose(_c21fh); } } }\n         if (this->has_converged()) { \n             return util::if_else<do_kkt>(\n                     [this, &pack]() -> std::pair<bool, bool> { return {true, this->check_kkt(pack)}; },\n",
+   "n_added": 29,
+   "n_removed": 0
+  },
+  "src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp": {
+   "unified": "--- pristine/src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp\n+++ c21/src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp\n@@ -1,5 +1,7 @@\n #pragma once\n #include <cmath>\n+#include <cstdio>\n+#include <cstdlib>\n #include <utility>\n #include <glmnetpp_bits/util/macros.hpp>\n #include <glmnetpp_bits/elnet_point/internal/decl.hpp>\n@@ -122,6 +124,18 @@\n \n         state_t state = base_t::update_irls_invariants(predict_f);\n         if (state == state_t::break_) return state_t::break_;\n+        { const char* _c21f = std::getenv(\"GLMNET_C21_TRACE\");\n+          if (_c21f) { FILE* _c21fh = std::fopen(_c21f, \"a\");\n+            if (_c21fh) { std::fprintf(_c21fh, \"C21IRLS m=%d alm=%.17g alm0=%.17g b0=%.17g dev=%.17g nlp=%d\",\n+              (int)pack.m, (double)pack.alm, (double)pack.alm0,\n+              (double)this->intercept(), (double)this->deviance(), (int)this->passes());\n+              for (index_t _k = 0; _k < (index_t)this->penalty().size(); ++_k) {\n+                if (this->penalty()(_k) <= 0.0)\n+                  std::fprintf(_c21fh, \" free%d=%.17g gfree%d=%.17g\",\n+                    (int)_k, (double)this->beta(_k), (int)_k, (double)this->compute_grad(_k));\n+              }\n+              std::fprintf(_c21fh, \"\\n\");\n+              std::fclose(_c21fh); } } }\n \n         auto grad_f = [&](index_t k) { return this->compute_grad(k); };\n         return base_t::update_irls_strong_set(grad_f, pack.l1_regul());\n",
+   "n_added": 14,
+   "n_removed": 0
+  }
+ },
+ "instrumentation_diff_summary": {
+  "changed_source_files": [
+   "DESCRIPTION",
+   "src/glmnetpp/include/glmnetpp_bits/elnet_point/base.hpp",
+   "src/glmnetpp/include/glmnetpp_bits/elnet_point/internal/binomial_two_class.hpp"
+  ],
+  "added_build_artifact_files": 9,
+  "removed_files": [],
+  "traced_quantities": [
+   "numero de pasada (nlp)",
+   "coeficientes libres bfreej (penalty.factor=0)",
+   "intercepto b0",
+   "devianza dev",
+   "criterio de convergencia CD dlx + umbral thr + flag conv",
+   "gradiente residual de libres gfreej",
+   "lambda_max alm0 en m=1",
+   "lambda de rejilla alm",
+   "indice de lambda del camino m",
+   "numero de activos nin"
+  ],
+  "trace_tags": [
+   "C21PASS",
+   "C21IRLS"
+  ]
+ },
+ "validation": {
+  "cases": [
+   "H/B (un factor cero)",
+   "H/C (varios factores cero)",
+   "C15/E (libre + factores no uniformes)"
+  ],
+  "config": "family=binomial, alpha=1, standardize=FALSE, intercept=TRUE, pmin=1e-16, maxit=100000",
+  "thresh_1e-7": {
+   "H/B": {
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": 0.0,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_orig": 0.0004070342858753026,
+    "lam1_inst": 0.0004070342858753026,
+    "K_orig": 100,
+    "K_inst": 100
+   },
+   "H/C": {
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": 0.0,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_orig": 0.00040415815369889866,
+    "lam1_inst": 0.00040415815369889866,
+    "K_orig": 100,
+    "K_inst": 100
+   },
+   "C15/E": {
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": 0.0,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_orig": 0.12735568363879216,
+    "lam1_inst": 0.12735568363879216,
+    "K_orig": 69,
+    "K_inst": 69
+   }
+  },
+  "thresh_1e_10": {
+   "H/B": {
+    "K_t10_orig": 82,
+    "K_t10_inst": 82,
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": 0.0,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_t10": 0.0004070320930839942,
+    "lam1_t1e7": 0.0004070342858753026,
+    "lam1_rel_t10_vs_t1e7": 5.387239808751241e-06,
+    "K_t1e7": 100,
+    "trace_lines_inst_t10": 100255
+   },
+   "H/C": {
+    "K_t10_orig": 1,
+    "K_t10_inst": 1,
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": NaN,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_t10": Infinity,
+    "lam1_t1e7": 0.00040415815369889866,
+    "lam1_rel_t10_vs_t1e7": Infinity,
+    "K_t1e7": 100,
+    "trace_lines_inst_t10": 100003
+   },
+   "C15/E": {
+    "K_t10_orig": 68,
+    "K_t10_inst": 68,
+    "lambda_bitwise": true,
+    "beta_bitwise": true,
+    "a0_bitwise": true,
+    "maxdiff_lambda": 0.0,
+    "maxdiff_beta": 0.0,
+    "maxdiff_a0": 0.0,
+    "lam1_t10": 0.1273550615626392,
+    "lam1_t1e7": 0.12735568363879216,
+    "lam1_rel_t10_vs_t1e7": 4.8845574471185364e-06,
+    "K_t1e7": 69,
+    "trace_lines_inst_t10": 5031
+   }
+  },
+  "verdict": "La copia instrumentada reproduce a la original y a la referencia R de forma BITWISE en lambda, beta y a0 en los 3 casos y en ambos umbrales. La instrumentacion es fiable para inferir el comportamiento original.",
+  "tolerances": "igualdad exacta de bits (np.array_equal); maxdiff = 0.0 en todas las comparaciones"
+ },
+ "traces": {
+  "per_pass_CD": {
+   "available": true,
+   "note": "C20 dejo esto BLOCKED (sin acceso al CD interno sin recompilar); aqui se obtuvo por recompilacion aislada.",
+   "thresh_1e-7": {
+    "H/B|thr=1e-07": {
+     "n_cd_passes": 12602,
+     "n_irls_cycles": 217,
+     "m0_alm": 9.9e+35,
+     "m0_alm0": 0,
+     "m0_cd_passes": 30,
+     "m0_dev_first": 0.015051190541389379,
+     "m0_dev_last": 0.015051190541389379,
+     "m0_b0_first": -6.163314804034641,
+     "m0_b0_last": -6.677190019162443,
+     "m0_free_last": {
+      "free0": 3.655533783058485
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.001291416751903997,
+      "thr": 1.5051190541389378e-09,
+      "conv": 0,
+      "nin": 1,
+      "bfree0": 2.518392452335044
+     },
+     "m0_last_pass": {
+      "nlp": 30,
+      "dlx": 1.0444012227428591e-10,
+      "thr": 1.5051190541389378e-09,
+      "conv": 1,
+      "nin": 1,
+      "bfree0": 3.655533783058485
+     },
+     "m0_n_converged": 9
+    },
+    "H/C|thr=1e-07": {
+     "n_cd_passes": 17190,
+     "n_irls_cycles": 219,
+     "m0_alm": 9.9e+35,
+     "m0_alm0": 0,
+     "m0_cd_passes": 4276,
+     "m0_dev_first": 0.015051190541389379,
+     "m0_dev_last": 0.015051190541389379,
+     "m0_b0_first": -6.163314804034641,
+     "m0_b0_last": -6.668728151578988,
+     "m0_free_last": {
+      "free0": -12.395511981775918,
+      "free1": 15.747923362341671
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.001291416751903997,
+      "thr": 1.5051190541389378e-09,
+      "conv": 0,
+      "nin": 2,
+      "bfree0": 2.518392452335044,
+      "bfree1": 0.004983961473627691
+     },
+     "m0_last_pass": {
+      "nlp": 4276,
+      "dlx": 4.816674192133625e-10,
+      "thr": 1.5051190541389378e-09,
+      "conv": 1,
+      "nin": 2,
+      "bfree0": -12.395511981775918,
+      "bfree1": 15.747923362341671
+     },
+     "m0_n_converged": 9
+    },
+    "C15/E|thr=1e-07": {
+     "n_cd_passes": 1492,
+     "n_irls_cycles": 164,
+     "m0_alm": 9.9e+35,
+     "m0_alm0": 0,
+     "m0_cd_passes": 13,
+     "m0_dev_first": 0.599951111381746,
+     "m0_dev_last": 0.599951111381746,
+     "m0_b0_first": -0.9072714405973215,
+     "m0_b0_last": -1.102654215116822,
+     "m0_free_last": {
+      "free0": 0.9835905770672854
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.1660736829232709,
+      "thr": 5.999511113817459e-08,
+      "conv": 0,
+      "nin": 1,
+      "bfree0": 0.8731204615450668
+     },
+     "m0_last_pass": {
+      "nlp": 13,
+      "dlx": 2.0531241645188603e-09,
+      "thr": 5.999511113817459e-08,
+      "conv": 1,
+      "nin": 1,
+      "bfree0": 0.9835905770672854
+     },
+     "m0_n_converged": 7
+    }
+   },
+   "thresh_1e-10": {
+    "H/B|thr=1e-10": {
+     "n_cd_passes": 100001,
+     "n_irls_cycles": 254,
+     "m0_cd_passes": 51,
+     "m0_b0_first": -6.163314804034641,
+     "m0_b0_last": -6.677511015385463,
+     "m0_free_last": {
+      "free0": 3.6568506176473496
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.001291416751903997,
+      "thr": 1.505119054138938e-12,
+      "conv": 0,
+      "nin": 1,
+      "bfree0": 2.518392452335044
+     },
+     "m0_last_pass": {
+      "nlp": 51,
+      "dlx": 9.047472508878691e-14,
+      "thr": 1.505119054138938e-12,
+      "conv": 1,
+      "nin": 1,
+      "bfree0": 3.6568506176473496
+     },
+     "hit_maxit": true
+    },
+    "H/C|thr=1e-10": {
+     "n_cd_passes": 100001,
+     "n_irls_cycles": 2,
+     "m0_cd_passes": 77156,
+     "m0_b0_first": -6.163314804034641,
+     "m0_b0_last": -6.532602151938688,
+     "m0_free_last": {
+      "free0": -16.715219910417332,
+      "free1": 19.619724095221105
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.001291416751903997,
+      "thr": 1.505119054138938e-12,
+      "conv": 0,
+      "nin": 2,
+      "bfree0": 2.518392452335044,
+      "bfree1": 0.004983961473627691
+     },
+     "m0_last_pass": {
+      "nlp": 77156,
+      "dlx": 1.5049464490104316e-12,
+      "thr": 1.505119054138938e-12,
+      "conv": 1,
+      "nin": 2,
+      "bfree0": -16.715219910417332,
+      "bfree1": 19.619724095221105
+     },
+     "hit_maxit": true
+    },
+    "C15/E|thr=1e-10": {
+     "n_cd_passes": 4832,
+     "n_irls_cycles": 199,
+     "m0_cd_passes": 21,
+     "m0_b0_first": -0.9072714405973215,
+     "m0_b0_last": -1.1026709727256365,
+     "m0_free_last": {
+      "free0": 0.9836366926738325
+     },
+     "m0_first_pass": {
+      "nlp": 1,
+      "dlx": 0.1660736829232709,
+      "thr": 5.99951111381746e-11,
+      "conv": 0,
+      "nin": 1,
+      "bfree0": 0.8731204615450668
+     },
+     "m0_last_pass": {
+      "nlp": 21,
+      "dlx": 1.558836165297258e-15,
+      "thr": 5.99951111381746e-11,
+      "conv": 1,
+      "nin": 1,
+      "bfree0": 0.9836366926738325
+     },
+     "hit_maxit": false
+    }
+   }
+  },
+  "lambda_max": {
+   "H/B|thr=1e-07": {
+    "alm0_at_m1_traced": 0.00040703428587530245,
+    "alm_at_m1_grid1": 0.00038853394939072173,
+    "alf": 0.9545484566618341,
+    "R_lambda1_reported": 0.0004070342858753026,
+    "fixlam_reconstruction": 0.0004070342858753026,
+    "fixlam_rel_vs_R": 0.0,
+    "lmax_rel_vs_R_lambda1": 3.9954945201507774e-16
+   },
+   "H/C|thr=1e-07": {
+    "alm0_at_m1_traced": 0.00040415815369889904,
+    "alm_at_m1_grid1": 0.0003857885418605804,
+    "alf": 0.9545484566618341,
+    "R_lambda1_reported": 0.00040415815369889866,
+    "fixlam_reconstruction": 0.00040415815369889866,
+    "fixlam_rel_vs_R": 0.0,
+    "lmax_rel_vs_R_lambda1": 9.389165030990209e-16
+   },
+   "C15/E|thr=1e-07": {
+    "alm0_at_m1_traced": 0.12735568363879213,
+    "alm_at_m1_grid1": 0.11604175571129416,
+    "alf": 0.9111627561154892,
+    "R_lambda1_reported": 0.12735568363879216,
+    "fixlam_reconstruction": 0.12735568363879216,
+    "fixlam_rel_vs_R": 0.0,
+    "lmax_rel_vs_R_lambda1": 2.179374710464406e-16
+   }
+  },
+  "trace_files": [
+   ".audit_jsonl/phase36_5_c21_trace_HB_inst.txt",
+   ".audit_jsonl/phase36_5_c21_trace_HC_inst.txt",
+   ".audit_jsonl/phase36_5_c21_trace_C15E_inst.txt",
+   ".audit_jsonl/phase36_5_c21_trace_HB_inst_t10.txt",
+   ".audit_jsonl/phase36_5_c21_trace_HC_inst_t10.txt",
+   ".audit_jsonl/phase36_5_c21_trace_C15E_inst_t10.txt"
+  ]
+ },
+ "confirmed_hypotheses": [
+  {
+   "id": "H2_free",
+   "verdict": "CONFIRMED",
+   "evidence": "a m=0 glmnet fija alm=big=9.9e35 y ejecuta CD libre: los coeficientes con vp=0 se ajustan sin shrinkage (traza H/B bfree0 2.518 -> 3.6555; H/C free0/free1 hasta -12.396/+15.748) mientras los penalizados permanecen en 0.",
+   "m0_cd_passes": {
+    "H/B": 30,
+    "H/C": 4276,
+    "C15/E": 13
+   }
+  },
+  {
+   "id": "H3_grad",
+   "verdict": "CONFIRMED_AND_QUANTIFIED",
+   "evidence": "lambda_max se calcula en initialize_point SOLO a m==1, con el gradiente abs_grad() POSTERIOR al paso m=0 (no el gradiente nulo), evaluado sobre X centrado por pesos. La reconstruccion max_j |g_j|/vp_j reproduce el valor trazado con error relativo <= 6.8e-16 en los 3 casos.",
+   "reconstruction_rel_error": {
+    "H/B": 1.3318315067169263e-16,
+    "H/C": 2.6826185802829143e-16,
+    "C15/E": 2.1793747104644064e-16
+   }
+  },
+  {
+   "id": "H_exclusion_free",
+   "verdict": "CONFIRMED",
+   "evidence": "el lazo de lambda_max salta ju==0 y vp<=0 (elnet_path/base.hpp L267-270): las variables con penalty.factor=0 NO participan en el maximo. Produccion ya las excluye (mask vp>0), asi que la exclusion NO es la causa de la divergencia."
+  },
+  {
+   "id": "H_lambda_max_exact_value",
+   "verdict": "CONFIRMED",
+   "evidence": "valor exacto a thresh=1e-7: H/B 0.00040703428587530245, H/C 0.00040415815369889904, C15/E 0.12735568363879213. Coinciden con lambda[1] de R (rel <= 9.4e-16). Nota: lambda[0] de R es su extrapolacion fix.lam, no lambda_max.",
+   "values_thresh_1e-7": {
+    "H/B": 0.00040703428587530245,
+    "H/C": 0.00040415815369889904,
+    "C15/E": 0.12735568363879213
+   }
+  },
+  {
+   "id": "H_fixlam",
+   "verdict": "CONFIRMED_EXACT",
+   "evidence": "lambda[0] de R = fix.lam = exp(2*log(alm_m1) - log(alm_m1*alf)); reproduce R con error relativo 0.0 (bitwise) en los 3 casos.",
+   "alf": {
+    "H/B": 0.9545484566618341,
+    "H/C": 0.9545484566618341,
+    "C15/E": 0.9111627561154892
+   },
+   "flmin_inferred": {
+    "H": 0.01,
+    "C15": 0.0001
+   },
+   "flmin_note": "flmin=1e-2 en H (nobs<nvars) y 1e-4 en C15 (nobs>nvars), acorde con el default lambda.min.ratio=ifelse(nobs<nvars,1e-2,1e-4); nlambda=100."
+  },
+  {
+   "id": "ROOT_CAUSE_production",
+   "verdict": "CONFIRMED",
+   "evidence": "La divergencia de produccion NO proviene de penalty.factor=0 ni de la exclusion de libres, sino de que produccion evalua lambda_max con el gradiente NULO (modelo de solo intercepto) sobre X sin centrar, mientras glmnet usa el gradiente posterior a m=0 sobre X centrado por pesos. Con el gradiente correcto el error baja de 0.32-0.59 a <= 6.8e-16.",
+   "production_rel_error": {
+    "H/B": 0.5827122068341802,
+    "H/C": 0.5858011133922899,
+    "C15/E": 0.3192900302533835
+   },
+   "corrected_rel_error": {
+    "H/B": 5.327326026867703e-16,
+    "H/C": 6.706546450707292e-16,
+    "C15/E": 0.0
+   },
+   "reproduces_c17_c20_divergence": true
+  }
+ ]
+}

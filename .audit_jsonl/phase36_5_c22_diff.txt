@@ -1,0 +1,131 @@
+--- a/pyenmeval/_glmnet_l1_cd.py
++++ b/pyenmeval/_glmnet_l1_cd.py
+@@ -115,6 +115,7 @@
+     "compute_convergence_tolerance",
+     "normalize_penalty_factors",
+     "compute_lambda_max",
++    "compute_lambda_max_post_m0",
+     "make_lambda_sequence",
+     "maxnet_default_weights",
+     "make_maxnet_lambda_grid",
+@@ -338,8 +339,20 @@
+     """``lambda_max = max_j |g_j| / vp_j / max(alpha, 1e-3)``.
+ 
+     Formula de la referencia (elnet_path/base.hpp initialize_point L275-279)
+-    para el arranque automatico del camino. NOT_CONFIRMED para la rejilla H:
+-    su lambda[0] no coincide con este valor (ver notas del modulo).
++    para el arranque automatico del camino.
++
++    IMPORTANTE (FASE 36.5-C21/C22): la FORMULA es correcta, pero el gradiente
++    ``g`` que se le pasa determina el valor. ``glmnet`` 4.1.10 evalua este
++    maximo con el gradiente POSTERIOR al paso ``m=0`` (``alm = big``), donde
++    las columnas con ``vp=0`` ya fueron ajustadas sin penalizacion; NO con el
++    gradiente del modelo nulo (solo intercepto). Con columnas libres
++    (``penalty.factor = 0``) el gradiente nulo diverge de ``glmnet`` entre
++    0.32 y 0.59 de error relativo.
++
++    Usar :func:`compute_lambda_max_post_m0` para reproducir el comportamiento
++    de ``glmnet``; esta primitiva se conserva intacta (y sigue siendo la
++    formula de referencia) para llamadores que ya proveen el gradiente
++    correcto.
+     """
+     g = np.asarray(g, dtype=float)
+     vp = np.asarray(vp, dtype=float)
+@@ -351,6 +364,97 @@
+     if cand.size == 0:
+         raise ValueError("sin variables elegibles para lambda_max.")
+     return float(cand.max() / max(alpha, 1e-3))
++
++
++# ``big`` de glmnet: valor de lambda del paso m=0 (glmnet.control.R L48).
++# Con l1 = alm*alpha tan grande toda coordenada penalizada se lleva a 0 por
++# soft-threshold, mientras las de vp=0 quedan sin penalizacion.
++GLMNET_BIG_LAMBDA = 9.9e35
++
++
++def compute_lambda_max_post_m0(
++    X: np.ndarray,
++    y: np.ndarray,
++    sample_weight: Optional[np.ndarray] = None,
++    penalty_factor: Optional[np.ndarray] = None,
++    alpha: float = 1.0,
++    thresh: float = 1e-7,
++    standardize: bool = False,
++    intercept: bool = True,
++    max_passes: int = 100000,
++    pmin: float = 1e-16,
++) -> Tuple[float, dict]:
++    """``lambda_max`` de glmnet 4.1.10: gradiente POSTERIOR al paso ``m=0``.
++
++    Corrige la divergencia auditada en FASE 36.5-C17/C21 (rel 0.32-0.59 en los
++    casos con ``penalty.factor = 0`` efectivo). Evidencia C21: copia aislada e
++    instrumentada de ``glmnet`` 4.1.10, bitwise-identica a la original en
++    lambda/beta/a0 para los 3 casos focales y dos umbrales.
++
++    Secuencia operativa (equivalencia con ``elnet_path/base.hpp``
++    ``initialize_point`` L260-273 + ``elnet_point`` m=0):
++
++    1. ``w = wraw/sum(wraw)`` y ``vp = pf*p/sum(pf)`` (convencion del solver).
++    2. ``Xs`` = matriz interna del solver (centrada por medias ponderadas;
++       ademas escalada si ``standardize``). Es la matriz sobre la que ``glmnet``
++       evalula el gradiente, NO ``X`` cruda.
++    3. Paso ``m=0``: se ajusta el camino con la lambda ``big`` de ``glmnet``.
++       Las coordenadas penalizadas quedan en 0 y las de ``vp=0`` se ajustan
++       libremente por coordinate descent (misma mecanica que ``glmnet``; NO es
++       una aproximacion de Newton).
++    4. ``g_j = dot(Xs[:,j], r)`` con ``r`` residual de ese estado.
++    5. ``lambda_max = max_j |g_j|/vp_j / max(alpha,1e-3)`` sobre ``vp_j > 0``
++       (las columnas libres quedan excluidas del maximo, igual que en
++       ``glmnet``: ``initialize_point`` salta ``ju==0`` y ``vp<=0``).
++
++    Parameters
++    ----------
++    standardize : default ``False``
++        Debe coincidir con el modo con el que se ajustara el camino, porque
++        determina la matriz interna sobre la que se evalua el gradiente.
++        Las 22 referencias R de C17 se generaron con ``standardize=FALSE``.
++
++    Returns
++    -------
++    (lambda_max, diagnostics)
++    """
++    X = np.asarray(X, dtype=float)
++    y = np.asarray(y, dtype=float).ravel()
++    n, p = X.shape
++    if y.size != n:
++        raise ValueError(f"y tiene {y.size} y X tiene {n} filas.")
++    if sample_weight is None:
++        w = np.full(n, 1.0 / n, dtype=float)
++    else:
++        wraw = np.asarray(sample_weight, dtype=float).ravel()
++        if wraw.size != n:
++            raise ValueError("sample_weight con tamano incorrecto.")
++        w = wraw / wraw.sum()
++    pf = np.ones(p, dtype=float) if penalty_factor is None else np.asarray(
++        penalty_factor, dtype=float).ravel()
++    vp = normalize_penalty_factors(pf, p)
++
++    solver = GlmnetL1CD(alpha=alpha, thresh=thresh, standardize=standardize,
++                        intercept=intercept, max_passes=max_passes, pmin=pmin)
++    solver.fit(X, y, [GLMNET_BIG_LAMBDA], sample_weight=w, penalty_factor=pf)
++
++    g = compute_gradient(solver.standardization_.Xs, solver.residual_)
++    lambda_max = compute_lambda_max(g, vp, solver.standardization_.ju, alpha=alpha)
++
++    diagnostics = {
++        "n_passes_m0": int(solver.passes_),
++        "converged_m0": bool(solver.converged_),
++        "intercept_m0": float(solver.intercept_),
++        "free_indices": [int(j) for j in np.flatnonzero(vp <= 0.0)],
++        "free_coef_m0": {int(j): float(solver.coef_[j])
++                         for j in np.flatnonzero(vp <= 0.0)},
++        "big_lambda": GLMNET_BIG_LAMBDA,
++        "gradient_argmax": int(np.flatnonzero(
++            (np.abs(g) / np.where(vp > 0, vp, np.inf)) ==
++            (np.abs(g) / np.where(vp > 0, vp, np.inf)).max())[0]),
++        "n_penalized": int((vp > 0).sum()),
++    }
++    return float(lambda_max), diagnostics
+ 
+ 
+ def make_lambda_sequence(

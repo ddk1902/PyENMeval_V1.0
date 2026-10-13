@@ -1,0 +1,302 @@
+{
+  "phase": "36.5-C17",
+  "step": "1-fixtures",
+  "case_rule": {
+    "A": "all penalty.factor = 1",
+    "B": "penalty.factor[0] = 0, rest 1",
+    "C": "penalty.factor[0:2] = 0, rest 1",
+    "D": "all positive non-uniform: pf[j] = 1 + 0.25*(j mod 4)",
+    "E": "penalty.factor[0] = 0, rest = case-D values",
+    "E2_SYN_only": "pf = c(0, 2, 1, 1): the two normalisation conventions differ by the exact factor 4/3 on every penalized column"
+  },
+  "shared_parameters": {
+    "family": "binomial",
+    "alpha": 1.0,
+    "standardize": false,
+    "thresh": 1e-07,
+    "pmin": 1e-16,
+    "maxit": 100000,
+    "intercept": true,
+    "lambda": "R glmnet automatic sequence (no user lambda supplied)",
+    "y_representation": "as.factor(c(0,1)) in R / float {0,1} in Python"
+  },
+  "datasets": {
+    "H": {
+      "dataset": "H",
+      "origin": "existing validated fixture, read only",
+      "n": 46,
+      "p": 196,
+      "y_counts": [
+        38,
+        8
+      ],
+      "sum_w": "3808.0",
+      "weighted_mean_y": "0.0021008403361344537",
+      "original_inputs_sha256": {
+        "H_mm.csv": "CC1468C31E71193D78E1A892663BDF5EE01DDFDCE795063068BD6033648FFD68",
+        "H_p.csv": "34251C6D80295273A65F7BE19EDF7A39CD5D86179459D68E042D757134F0E455",
+        "H_w.csv": "99B66C65E7298578CB227471A4C9833AF0C278CDA991152FF15AF8E1A416263A",
+        "H_lambda.csv": "55B6551D1200BFD4F4E687F457E73A1CCD980B7DCF4FB1FF21A87D4A649F1961",
+        "H_reg.csv": "DE92C5AE0A68363E0CFC5D70CAD69E0F8D02BC316A7EA54453414BBDE01B7E0E"
+      },
+      "cases": {
+        "A": {
+          "pf_csv": "_c17_H_pf_A.csv",
+          "pf_sha256": "4E52B7189442DEA3E77D826C629A48D3371A5645C8099E214FFB78B60126B0D4",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "196.0",
+          "mean_pf_all_entries": "1.0",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "B": {
+          "pf_csv": "_c17_H_pf_B.csv",
+          "pf_sha256": "8A9D9D99A5A583F03C2C5E79463E95AA2ADE9610032C08829AAF97E5C1CC1F88",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "195.0",
+          "mean_pf_all_entries": "0.9948979591836735",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "C": {
+          "pf_csv": "_c17_H_pf_C.csv",
+          "pf_sha256": "795E72AC1309DAC3D2CE2498996FE2AA3EE2B55C2D6DD443A8AC9F69B5383A7E",
+          "n_zero": 2,
+          "zero_indices": [
+            0,
+            1
+          ],
+          "sum_pf": "194.0",
+          "mean_pf_all_entries": "0.9897959183673469",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "D": {
+          "pf_csv": "_c17_H_pf_D.csv",
+          "pf_sha256": "23BAA9996D7783AA76E9FB70D588F2EAD7E343F12CF568F73129C001D05E4C74",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "269.5",
+          "mean_pf_all_entries": "1.375",
+          "mean_pf_positive_only": "1.375",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.75"
+        },
+        "E": {
+          "pf_csv": "_c17_H_pf_E.csv",
+          "pf_sha256": "9562CA51614DB5E8F01CB8929641C39A6A6B55A7BECBCF9D62393FF3176CD178",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "268.5",
+          "mean_pf_all_entries": "1.3698979591836735",
+          "mean_pf_positive_only": "1.376923076923077",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.75"
+        }
+      }
+    },
+    "C15": {
+      "dataset": "C15",
+      "origin": "existing validated synthetic fixture, reused verbatim (seed 20260515)",
+      "n": 60,
+      "p": 8,
+      "y_counts": [
+        41,
+        19
+      ],
+      "sum_w": "58.240958467938384",
+      "weighted_mean_y": "0.2875585092420581",
+      "original_inputs_sha256": {
+        "_c15_X.csv": "F153E1E410017DA28E20B8131660531C5564F5B4A1D8394FB614DFE95670ADDE",
+        "_c15_y.csv": "85BC33E15EE31D132DBE807ECDA4B66061678013F5E4CEA20BF2B11DC6F7E0ED",
+        "_c15_w.csv": "9AE2B65DFC07564C8AE639C759214465C57A89457DF95DB1EDE5CF2CCC9CDDED",
+        "_c15_lambda.csv": "15B1E457E5698B3BC95487A31451C01F700DD9361923F00B3FB2BC9DEE1C7826",
+        "_c15_make_fixture.py": "04B59C71B70CC22A3335555B266EEA69E7CAB3C5F2C9BD7B9C338439D5BDDC52"
+      },
+      "cases": {
+        "A": {
+          "pf_csv": "_c17_C15_pf_A.csv",
+          "pf_sha256": "F622568A897063968546DC7D47D10B4484D51E342F850A5948FB91E1B0A18723",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "8.0",
+          "mean_pf_all_entries": "1.0",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "B": {
+          "pf_csv": "_c17_C15_pf_B.csv",
+          "pf_sha256": "0F404E7F77011F332CCB629DCC3FD22BCE37AF951CC1B46F295F0BE1A11B59D0",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "7.0",
+          "mean_pf_all_entries": "0.875",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "C": {
+          "pf_csv": "_c17_C15_pf_C.csv",
+          "pf_sha256": "697C3A834B810FF83EA6CBCDDEDC73E35DEDE2CB6ECAA83702321EC9A885D24C",
+          "n_zero": 2,
+          "zero_indices": [
+            0,
+            1
+          ],
+          "sum_pf": "6.0",
+          "mean_pf_all_entries": "0.75",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "D": {
+          "pf_csv": "_c17_C15_pf_D.csv",
+          "pf_sha256": "2A84C73CF5B6A3CC77A664632A5B6EEC62382C765AFF8DB279DB43F279E3E52B",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "11.0",
+          "mean_pf_all_entries": "1.375",
+          "mean_pf_positive_only": "1.375",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.75"
+        },
+        "E": {
+          "pf_csv": "_c17_C15_pf_E.csv",
+          "pf_sha256": "4E0B3C0CB5F6CAC73E68F741979246D2974FC31F1DE2C3E86A6FF924FF45E890",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "10.0",
+          "mean_pf_all_entries": "1.25",
+          "mean_pf_positive_only": "1.4285714285714286",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.75"
+        }
+      }
+    },
+    "SYN": {
+      "dataset": "SYN",
+      "origin": "NEW deterministic synthetic discriminator (seed 20260518)",
+      "construction": "Xb = default_rng(20260518).standard_normal((40,3)); beta_true = (1.1,-0.8,0.6); prob = sigmoid(Xb@beta_true - 0.4); y = rng.random(40) < prob; w = 0.5 + rng.random(40); d = w*(y - pbar); z = default_rng(20260518).standard_normal(40); z <- z - (z.d/d.d)*d and Xb[:,0] <- Xb[:,0] - (Xb[:,0].d/d.d)*d; X = column_stack([z, Xb])",
+      "n": 40,
+      "p": 4,
+      "y_counts": [
+        21,
+        19
+      ],
+      "sum_w": "38.433550616168546",
+      "weighted_mean_y": "0.48560246464102835",
+      "inputs_sha256": {
+        "X": "00B59D978818F4F53EC12354C3B226B8140412120571DAD59A9E3EF781A295C6",
+        "y": "4CEA33531FE675CD8AB913EA9A65455869EB3B97199177F8B27D40CEF232291A",
+        "w": "E63D6F053B34E6B8EB1590E5EE83968464F69EAC02A61BEAD4320B8F73DE4093"
+      },
+      "orthogonality": {
+        "d_norm_sq": "10.054051577851501",
+        "orthogonalised_columns": [
+          0,
+          1
+        ],
+        "z_dot_d_after_projection": "-2.7755575615628914e-16",
+        "z_dot_d_relative": "1.3685176412251424e-17",
+        "col1_dot_d_relative": "2.5872250656440415e-17",
+        "null_gradient_of_free_columns": [
+          "4.996003610813204e-16",
+          "-4.440892098500626e-16"
+        ],
+        "max_abs_offdiag_corr": "0.3384890585479443",
+        "perfect_collinearity": false
+      },
+      "cases": {
+        "A": {
+          "pf_csv": "_c17_SYN_pf_A.csv",
+          "pf_sha256": "ACECE032D04BED8D47ECCD44E17041743EDE3672AE3E8B20C1B34DE3D6017F16",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "4.0",
+          "mean_pf_all_entries": "1.0",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "B": {
+          "pf_csv": "_c17_SYN_pf_B.csv",
+          "pf_sha256": "CA29B311A89F93D60E8A935F612A51A7F808C84EDEBC100FADC26D357BCE424F",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "3.0",
+          "mean_pf_all_entries": "0.75",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "C": {
+          "pf_csv": "_c17_SYN_pf_C.csv",
+          "pf_sha256": "A4820F122CC3DBED7CC13B49F6C050E70F0AB7DCC83C1020D7BB73BF931EC90D",
+          "n_zero": 2,
+          "zero_indices": [
+            0,
+            1
+          ],
+          "sum_pf": "2.0",
+          "mean_pf_all_entries": "0.5",
+          "mean_pf_positive_only": "1.0",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.0"
+        },
+        "D": {
+          "pf_csv": "_c17_SYN_pf_D.csv",
+          "pf_sha256": "94371506D6D7D68082495883EE1C4F8FFB575DE454C87E92ED500E6496835257",
+          "n_zero": 0,
+          "zero_indices": [],
+          "sum_pf": "5.5",
+          "mean_pf_all_entries": "1.375",
+          "mean_pf_positive_only": "1.375",
+          "min_pf_positive": "1.0",
+          "max_pf": "1.75"
+        },
+        "E": {
+          "pf_csv": "_c17_SYN_pf_E.csv",
+          "pf_sha256": "23A7B86BE78AADD56C94FEB38A3660A6CD0D4122CDBB7D1F24298A7AA6BECC36",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "4.5",
+          "mean_pf_all_entries": "1.125",
+          "mean_pf_positive_only": "1.5",
+          "min_pf_positive": "1.25",
+          "max_pf": "1.75"
+        },
+        "E2": {
+          "pf_csv": "_c17_SYN_pf_E2.csv",
+          "pf_sha256": "4555CFA27DDECBBBF8B95450DC3808825D41D881EA638DCD60328586A2EE8D22",
+          "n_zero": 1,
+          "zero_indices": [
+            0
+          ],
+          "sum_pf": "4.0",
+          "mean_pf_all_entries": "1.0",
+          "mean_pf_positive_only": "1.3333333333333333",
+          "min_pf_positive": "1.0",
+          "max_pf": "2.0"
+        }
+      }
+    }
+  }
+}

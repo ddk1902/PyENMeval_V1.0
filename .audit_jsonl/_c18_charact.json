@@ -1,0 +1,943 @@
+{
+ "phase": "36.5-C18",
+ "step": "3-characterization",
+ "production_sha256_before": {
+  "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+  "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+  "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+  "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+  "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+  "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+  "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+  "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+  "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+ },
+ "tests": {
+  "T1_explicit_lambdas": {
+   "id": "T1",
+   "description": "explicit lambda sequences pass through unmodified",
+   "direct_fit": {
+    "n_in": 49,
+    "n_records": 49,
+    "bitwise_equal": true,
+    "all_converged": true
+   },
+   "maxnet_model_fit": {
+    "n_in": 49,
+    "n_records": 49,
+    "bitwise_equal": true,
+    "note": "MaxNetModel(solver='glmnet') construye GlmnetL1CD() con defaults (standardize=True); los knobs thresh/standardize/intercept/pmin no son expuestos por MaxNetModel.fit."
+   },
+   "validation": {
+    "empty": {
+     "raised": "ValueError('lambdas no puede ser vacio.')"
+    },
+    "ascending": {
+     "raised": "ValueError('lambdas debe ser positivo y ordenado descendente.')"
+    },
+    "nonpositive": {
+     "raised": "ValueError('lambdas debe ser positivo y ordenado descendente.')"
+    },
+    "None_guarded_at_MaxNetModel": {
+     "raised": "ValueError(\"solver='glmnet' requiere 'lambdas' explicitos. La politica de generacion/seleccion de lambdas es NOT_CONFIRMED y queda reservada para la FASE 36.5-B. Pase lambdas=[...] descendentes, o active maxnet_grid=True para usar la rejilla original de maxnet 0.1.4 (requiere penalty_factor).\")"
+    },
+    "None_direct_to_GlmnetL1CD": {
+     "raised": null,
+     "n_records": 1,
+     "nan_in_beta": 0,
+     "beta_final": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "all_converged": true,
+     "observation": "sin guard de tipo: None -> array([nan]); el umbral fuerte y las comparaciones con nan dejan conjuntos vacios y el solver 'converge' degenerado SIN error ni coeficientes"
+    }
+   },
+   "verdict": "CONFIRMED: secuencia explicita sin modificar (bitwise) y validaciones de contrato activas; None directo al solver NO tiene guard de tipo (ver None_direct_to_GlmnetL1CD)."
+  },
+  "T2_auto_grid": {
+   "id": "T2",
+   "description": "compute_lambda_max + make_lambda_sequence (produccion) vs 22 rejillas R reales de C17",
+   "reference_integrity": {
+    "n_checked": 22,
+    "mismatches_vs_c17_recorded_sha256": []
+   },
+   "lmax_counts": {
+    "MATCH": 14,
+    "DIVERGENT": 8
+   },
+   "grid_counts": {
+    "MATCH_TOTAL": 3,
+    "DIVERGENT_AT_LAMBDA_MAX": 8,
+    "PREFIX_MATCH_R_EARLY_STOP": 11
+   },
+   "consistent_with_c17_recorded": true,
+   "per_case_class_mismatches_vs_c17": [],
+   "all_grids_geometry_ok": true,
+   "per_case": {
+    "H/A": {
+     "py_lambda_max": 0.000647521815587464,
+     "R_lambda_max": 0.0006475218155874643,
+     "rel_lmax": 5.023161288404755e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 3.3487741922698386e-16,
+      "last_rel_vs_target": 0.0,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 1.5543122344752192e-15
+     },
+     "grid_classification": "MATCH_TOTAL",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "H/B": {
+     "py_lambda_max": 0.0006442181328548749,
+     "R_lambda_max": 0.0004070342858753026,
+     "rel_lmax": 0.5827122068341805,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 5.259292801962246e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 1.9984014443252818e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "H/C": {
+     "py_lambda_max": 0.0006409144501222858,
+     "R_lambda_max": 0.00040415815369889866,
+     "rel_lmax": 0.5858011133922901,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 5.286402558673392e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.1094237467877974e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "H/D": {
+     "py_lambda_max": 0.000890342496432763,
+     "R_lambda_max": 0.0008903424964327632,
+     "rel_lmax": 2.435472139832609e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 2.43547213983261e-16,
+      "last_rel_vs_target": 1.9027126092442264e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.220446049250313e-15
+     },
+     "grid_classification": "MATCH_TOTAL",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "H/E": {
+     "py_lambda_max": 0.0008870388137001738,
+     "R_lambda_max": 0.0005547266556425047,
+     "rel_lmax": 0.5990556874768764,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 2.444542799571279e-16,
+      "last_rel_vs_target": 7.639196248660247e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.220446049250313e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "H/Dpos": {
+     "py_lambda_max": 0.000890342496432763,
+     "R_lambda_max": 0.0008903424964327632,
+     "rel_lmax": 2.435472139832609e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 2.43547213983261e-16,
+      "last_rel_vs_target": 1.9027126092442264e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.220446049250313e-15
+     },
+     "grid_classification": "MATCH_TOTAL",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "H/Epos": {
+     "py_lambda_max": 0.0008870388137001738,
+     "R_lambda_max": 0.0005547266556425047,
+     "rel_lmax": 0.5990556874768764,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 100,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 2.444542799571279e-16,
+      "last_rel_vs_target": 7.639196248660247e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.220446049250313e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "C15/A": {
+     "py_lambda_max": 0.20162290046491496,
+     "R_lambda_max": 0.20162290046491493,
+     "rel_lmax": 1.3766082896153332e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 75,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.376608289615333e-16,
+      "last_rel_vs_target": 8.40215020517171e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.4424906541753444e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "C15/B": {
+     "py_lambda_max": 0.1764200379068006,
+     "R_lambda_max": 0.1031791051008019,
+     "rel_lmax": 0.709842683113458,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 65,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.5732666167032377e-16,
+      "last_rel_vs_target": 7.681965901871277e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "C15/C": {
+     "py_lambda_max": 0.15121717534868623,
+     "R_lambda_max": 0.08117334310262114,
+     "rel_lmax": 0.8628920476703063,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 65,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 1.1202866940228947e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.4424906541753444e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "C15/D": {
+     "py_lambda_max": 0.26153471837712855,
+     "R_lambda_max": 0.26153471837712855,
+     "rel_lmax": 0.0,
+     "lmax_classification": "MATCH",
+     "K_R": 78,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 7.772884173943377e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.4424906541753444e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "C15/E": {
+     "py_lambda_max": 0.16801908372076244,
+     "R_lambda_max": 0.12735568363879216,
+     "rel_lmax": 0.3192900302533835,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 69,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 8.066064196964843e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "C15/Dpos": {
+     "py_lambda_max": 0.26153471837712855,
+     "R_lambda_max": 0.26153471837712855,
+     "rel_lmax": 0.0,
+     "lmax_classification": "MATCH",
+     "K_R": 78,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 7.772884173943377e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.4424906541753444e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "C15/Epos": {
+     "py_lambda_max": 0.16801908372076244,
+     "R_lambda_max": 0.12735568363879216,
+     "rel_lmax": 0.3192900302533835,
+     "lmax_classification": "DIVERGENT",
+     "K_R": 69,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 8.066064196964843e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "DIVERGENT_AT_LAMBDA_MAX",
+     "prefix_first_divergence_m": 0,
+     "c17_recorded_lmax_class": "DIVERGENT"
+    },
+    "SYN/A": {
+     "py_lambda_max": 0.10359041234497779,
+     "R_lambda_max": 0.10359041234497782,
+     "rel_lmax": 2.679357576374638e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 49,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.3396787881873192e-16,
+      "last_rel_vs_target": 3.2707001664729476e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/B": {
+     "py_lambda_max": 0.07769280925873334,
+     "R_lambda_max": 0.07769280925873337,
+     "rel_lmax": 3.572476768499517e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 47,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 4.360933555297263e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/C": {
+     "py_lambda_max": 0.051795206172488895,
+     "R_lambda_max": 0.0517952061724889,
+     "rel_lmax": 1.3396787881873192e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 44,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.3396787881873192e-16,
+      "last_rel_vs_target": 1.6353500832364738e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 4.218847493575595e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/D": {
+     "py_lambda_max": 0.09495787798289632,
+     "R_lambda_max": 0.09495787798289634,
+     "rel_lmax": 2.922935537863241e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 49,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.461467768931621e-16,
+      "last_rel_vs_target": 5.352054817864822e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/E": {
+     "py_lambda_max": 0.07769280925873334,
+     "R_lambda_max": 0.07769280925873337,
+     "rel_lmax": 3.572476768499517e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 47,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 4.360933555297263e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/E2": {
+     "py_lambda_max": 0.10359041234497779,
+     "R_lambda_max": 0.10359041234497782,
+     "rel_lmax": 2.679357576374638e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 51,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.3396787881873192e-16,
+      "last_rel_vs_target": 3.2707001664729476e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/Dpos": {
+     "py_lambda_max": 0.09495787798289632,
+     "R_lambda_max": 0.09495787798289634,
+     "rel_lmax": 2.922935537863241e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 49,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 1.461467768931621e-16,
+      "last_rel_vs_target": 5.352054817864822e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    },
+    "SYN/Epos": {
+     "py_lambda_max": 0.07769280925873334,
+     "R_lambda_max": 0.07769280925873337,
+     "rel_lmax": 3.572476768499517e-16,
+     "lmax_classification": "MATCH",
+     "K_R": 47,
+     "K_py": 100,
+     "grid_geometry": {
+      "n": 100,
+      "first_rel_vs_py_lmax": 0.0,
+      "last_rel_vs_target": 4.360933555297263e-16,
+      "strictly_decreasing": true,
+      "ratio_dev_max": 2.3314683517128287e-15
+     },
+     "grid_classification": "PREFIX_MATCH_R_EARLY_STOP",
+     "prefix_first_divergence_m": null,
+     "c17_recorded_lmax_class": "MATCH"
+    }
+   },
+   "verdict": "CONFIRMED (limitado): extremos y cuenta correctos (K=100, geometrica exacta rel<=1e-12); acuerdo con R solo donde lambda.max coincide (14 MATCH); en los 8 casos pf=0-efectivo la primera divergencia es m=0."
+  },
+  "T2b_maxnet_grid": {
+   "id": "T2b",
+   "reference": "tests/fixtures/phase36_4/H_lambda.csv (real)",
+   "K_py": 200,
+   "K_ref": 200,
+   "max_rel_diff": 0.0,
+   "first": 1.3813460799074375,
+   "last": 0.00013813460799074376,
+   "bit_exact": true,
+   "note": "Rejilla maxnet (opt-in maxnet_grid=True) es independiente de lambda.max: escala mean(reg)*sum(p)/sum(w), 10^4..10^0, K=200. Es la UNICA via auto cableada en produccion."
+  },
+  "T3_early_stop": {
+   "id": "T3",
+   "description": "geometria de la rejilla R y parada temprana vs make_lambda_sequence de produccion",
+   "reference": "22 _c17_R_<ds>_<tag>_auto_lambda.csv (reales)",
+   "per_case": {
+    "H/A": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618336,
+     "alf_vs_flmin_pow_1_99_rel": 4.440892098500626e-16,
+     "ratio_const_dev": 6.661338147750939e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/B": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618337,
+     "alf_vs_flmin_pow_1_99_rel": 3.3306690738754696e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/C": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.954548456661835,
+     "alf_vs_flmin_pow_1_99_rel": 8.881784197001252e-16,
+     "ratio_const_dev": 9.992007221626409e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/D": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618339,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/E": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618336,
+     "alf_vs_flmin_pow_1_99_rel": 4.440892098500626e-16,
+     "ratio_const_dev": 6.661338147750939e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/Dpos": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618339,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "H/Epos": {
+     "K_R": 100,
+     "flmin": 0.01,
+     "alf_measured": 0.9545484566618336,
+     "alf_vs_flmin_pow_1_99_rel": 4.440892098500626e-16,
+     "ratio_const_dev": 6.661338147750939e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/A": {
+     "K_R": 75,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/B": {
+     "K_R": 65,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/C": {
+     "K_R": 65,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154892,
+     "alf_vs_flmin_pow_1_99_rel": 0.0,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/D": {
+     "K_R": 78,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/E": {
+     "K_R": 69,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/Dpos": {
+     "K_R": 78,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "C15/Epos": {
+     "K_R": 69,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/A": {
+     "K_R": 49,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154891,
+     "alf_vs_flmin_pow_1_99_rel": 1.1102230246251565e-16,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/B": {
+     "K_R": 47,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/C": {
+     "K_R": 44,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154892,
+     "alf_vs_flmin_pow_1_99_rel": 0.0,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/D": {
+     "K_R": 49,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154891,
+     "alf_vs_flmin_pow_1_99_rel": 1.1102230246251565e-16,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/E": {
+     "K_R": 47,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/E2": {
+     "K_R": 51,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154891,
+     "alf_vs_flmin_pow_1_99_rel": 1.1102230246251565e-16,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/Dpos": {
+     "K_R": 49,
+     "flmin": 0.0001,
+     "alf_measured": 0.9111627561154891,
+     "alf_vs_flmin_pow_1_99_rel": 1.1102230246251565e-16,
+     "ratio_const_dev": 2.220446049250313e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    },
+    "SYN/Epos": {
+     "K_R": 47,
+     "flmin": 0.0001,
+     "alf_measured": 0.911162756115489,
+     "alf_vs_flmin_pow_1_99_rel": 2.220446049250313e-16,
+     "ratio_const_dev": 4.440892098500626e-16,
+     "fix_lam_identity": true,
+     "geometry_ok": true
+    }
+   },
+   "all_geometry_ok": true,
+   "n_cases_K_lt_100_in_R": 15,
+   "production_K": "siempre el nlambda solicitado (100); sin truncado",
+   "structural_gap_count": 15,
+   "early_stop_criterion": {
+    "status": "NOT_DETERMINED",
+    "reason": "El criterio de parada de R (dev/df interna, fdev por defecto) NO esta reverse-engineered (limitacion C17) y produccion no lo implementa: no hay implementacion que caracterizar ni referencia R de la progresion de dev por lambda que permita discriminar un candidato.",
+    "blocked_on": "dump R de dev explicada por lambda del run auto o implementacion candidata del criterio"
+   },
+   "verdict": "CONFIRMED: geometria exacta lambda_m=lambda.max*flmin^(m/99) con alf calculado sobre K planificada=100 aunque R trunque (15/22 casos K<100; los 7 de H tienen K=100). NOT_IMPLEMENTED: early-stop en produccion (K=100 siempre). NOT_DETERMINED: el criterio de corte."
+  },
+  "T4_pf_zero": {
+   "id": "T4",
+   "A_lambda_max_layer": {
+    "cases": {
+     "H/B": {
+      "py_null_model": 0.0006442181328548749,
+      "R_observed": 0.0004070342858753026,
+      "rel": 0.5827122068341805
+     },
+     "H/C": {
+      "py_null_model": 0.0006409144501222858,
+      "R_observed": 0.00040415815369889866,
+      "rel": 0.5858011133922901
+     },
+     "H/E": {
+      "py_null_model": 0.0008870388137001738,
+      "R_observed": 0.0005547266556425047,
+      "rel": 0.5990556874768764
+     },
+     "H/Epos": {
+      "py_null_model": 0.0008870388137001738,
+      "R_observed": 0.0005547266556425047,
+      "rel": 0.5990556874768764
+     },
+     "C15/B": {
+      "py_null_model": 0.1764200379068006,
+      "R_observed": 0.1031791051008019,
+      "rel": 0.709842683113458
+     },
+     "C15/C": {
+      "py_null_model": 0.15121717534868623,
+      "R_observed": 0.08117334310262114,
+      "rel": 0.8628920476703063
+     },
+     "C15/E": {
+      "py_null_model": 0.16801908372076244,
+      "R_observed": 0.12735568363879216,
+      "rel": 0.3192900302533835
+     },
+     "C15/Epos": {
+      "py_null_model": 0.16801908372076244,
+      "R_observed": 0.12735568363879216,
+      "rel": 0.3192900302533835
+     }
+    },
+    "all_divergent": true,
+    "rel_range": [
+     0.3192900302533835,
+     0.8628920476703063
+    ],
+    "meaning": "Si la politica auto usara compute_lambda_max (modelo nulo), los 8 casos pf=0-efectivo divergirian de glmnet (que recalcula el ajuste libre antes de lambda.max). Politica propuesta: NO declarar equivalencia; opcion libre-primero o rechazo explicito."
+   },
+   "B_solver_layer": {
+    "case": "SYN/B (pf=(0,1,1,1)) sobre la rejilla R real",
+    "vp0_is_zero": true,
+    "n_records_equals_grid": true,
+    "free_column_nonzero_at_any_lambda": true,
+    "free_column_all_zero": false,
+    "free_col_final_value": 0.19836920961135632,
+    "R_free_col_final_value": 0.19836920961135635,
+    "free_col_max_abs_diff_vs_R": 1.8041124150158794e-16,
+    "all_converged": true,
+    "meaning": "El solver NO convierte pf=0 en caso nulo ni en exclusion: la columna libre evoluciona y reproduce la columna libre de R en la rejilla real (trayectoria C17=MATCH para SYN/B)."
+   }
+  },
+  "T5_pf_inf": {
+   "id": "T5",
+   "production_behavior": {
+    "normalize_inf": {
+     "vp": [
+      "nan",
+      "0.0",
+      "0.0",
+      "0.0"
+     ],
+     "nan_count": 1,
+     "raised": null
+    },
+    "normalize_negative": {
+     "raised": "ValueError('penalty_factor no puede ser negativo.')"
+    }
+   },
+   "fit_with_pf_Inf": {
+    "raised": "MaxPassesError('max_passes=20 alcanzado en lambda m=5')"
+   },
+   "R_reference": {
+    "source": "_c17_r_auto.out (run real glmnet 4.1.10)",
+    "lines": [
+     "SYN/inf_vs_exclude: lam1_inf=0.10359041234497782 lam1_exclude=0.10359041234497782 lambda_identical=TRUE beta_identical=TRUE"
+    ],
+    "C17_F7": {
+     "status": "CONFIRMED",
+     "finding": "penalty.factor=Inf equivale a exclude= (C16 F4) tambien en el camino automatico: lambda_identical=TRUE y beta_identical=TRUE en los 3 tests inf_vs_exclude."
+    }
+   },
+   "contract": {
+    "pyenmeval_documented": "penalty_factor: vector 'reg' crudo maxnet; Inf no documentado en la API",
+    "r_glmnet": "Inf == exclude (CONFIRMED C17 F7)",
+    "maxnet_source": "maxnet regfun devuelve valores finitos positivos; Inf no emitido (C17/B2)"
+   },
+   "verdict": "DEFECT CONFIRMED: normalize_penalty_factors produce vp=NaN silencioso con Inf; el fit no lo rechaza. Politica propuesta: NOT_SUPPORTED (validar/rechazar Inf explicitamente) hasta fase correctiva."
+  },
+  "T6_intercept_standardize": {
+   "id": "T6",
+   "reference": "_c14_R_<tag>_{beta,a0,eta}.csv (real glmnet 4.1.10)",
+   "tolerance": 1e-09,
+   "matrix_results": {
+    "A_TT": {
+     "intercept": true,
+     "standardize": true,
+     "d_beta_path": 2.834954493380337e-13,
+     "d_eta_path": 7.283063041541027e-14,
+     "beta_match_1e9": true,
+     "eta_match_1e9": true,
+     "a0": {
+      "a0_mapped_max_abs_delta": 8.526512829121202e-14,
+      "a0_match": true
+     },
+     "n_support_match": 199,
+     "n_lambdas": 200,
+     "R_npasses": 2330,
+     "py_passes": 2330,
+     "passes_match": true,
+     "py_all_converged": true
+    },
+    "B_TF": {
+     "intercept": true,
+     "standardize": false,
+     "d_beta_path": 1.199040866595169e-14,
+     "d_eta_path": 1.0658141036401503e-14,
+     "beta_match_1e9": true,
+     "eta_match_1e9": true,
+     "a0": {
+      "a0_mapped_max_abs_delta": 1.1546319456101628e-14,
+      "a0_match": true
+     },
+     "n_support_match": 200,
+     "n_lambdas": 200,
+     "R_npasses": 1434,
+     "py_passes": 1434,
+     "passes_match": true,
+     "py_all_converged": true
+    },
+    "C_FT": {
+     "intercept": false,
+     "standardize": true,
+     "d_beta_path": 1.0302869668521453e-13,
+     "d_eta_path": 5.3290705182007514e-14,
+     "beta_match_1e9": true,
+     "eta_match_1e9": true,
+     "a0": {
+      "R_a0_is_zero": true,
+      "py_b0_all_zero": true,
+      "py_b0_max_abs": 0.0
+     },
+     "n_support_match": 190,
+     "n_lambdas": 200,
+     "R_npasses": 3097,
+     "py_passes": 3097,
+     "passes_match": true,
+     "py_all_converged": true
+    },
+    "D_FF": {
+     "intercept": false,
+     "standardize": false,
+     "d_beta_path": 6.661338147750939e-15,
+     "d_eta_path": 6.217248937900877e-15,
+     "beta_match_1e9": true,
+     "eta_match_1e9": true,
+     "a0": {
+      "R_a0_is_zero": true,
+      "py_b0_all_zero": true,
+      "py_b0_max_abs": 0.0
+     },
+     "n_support_match": 196,
+     "n_lambdas": 200,
+     "R_npasses": 1415,
+     "py_passes": 1415,
+     "passes_match": true,
+     "py_all_converged": true
+    }
+   },
+   "all_beta_match": true,
+   "all_eta_match": true,
+   "auto_lambda_max_dependence": {
+    "py_values_uniform_pf_H": {
+     "intercept=True,standardize=False": 0.000647521815587464,
+     "intercept=True,standardize=True": 0.001718410589906969,
+     "intercept=False,standardize=False": 0.4738366905890564,
+     "intercept=False,standardize=True": 2.308002260797209
+    },
+    "varies_with_flags": true,
+    "vs_R_auto": "NOT_DETERMINED",
+    "blocked_on": "no existe run R auto (sin lambda) con standardize=TRUE ni con intercept=FALSE: C13/C14 usan rejilla explicita de 200"
+   },
+   "verdict": "CONFIRMED con rejilla explicita H (4 combos intercept x standardize vs dumps R reales, tolerancia 1e-9 heredada de C14). NOT_DETERMINED: lambda.max automatico bajo standardize=TRUE / intercept=FALSE (sin referencia R)."
+  }
+ },
+ "errors": [],
+ "static_wiring": {
+  "enmevaluate_occurrences": {
+   "lambdas": 0,
+   "penalty_factor": 0,
+   "maxnet_grid": 0,
+   "GlmnetL1CD": 0
+  },
+  "maxnet_model_default_solver": "sklearn",
+  "note": "ENMevaluate._train_maxent construye MaxNetModel(sin solver) -> backend sklearn; la politica de lambdas es inalcanzable desde ENMevaluate hoy. La politica glmnet solo aplica a usos DIRECTOS de MaxNetModel(solver='glmnet') o GlmnetL1CD.",
+  "lambdas_None_paths": [
+   "MaxNetModel.fit(lambdas=None, maxnet_grid=False) -> ValueError (contrato 36.5-A)",
+   "MaxNetModel.fit(lambdas=None, maxnet_grid=True) -> rejilla maxnet 0.1.4 (10^4..10^0 * mean(reg) * sum(p)/sum(w), K=200)",
+   "GlmnetL1CD.fit(lambdas=None) -> sin guard de tipo: np.asarray(None, dtype=float) -> [nan] (caracterizado en T1)"
+  ]
+ },
+ "referenced_artifacts_sha256": {
+  "phase36_5_c17_lambda_max_penalty_factor_zero_audit.json": "28E9C97E6CD3E2E6BA0DD9F31AACBF59245F2081CA03F2DBEE13F35A5A8C94C0",
+  "_c17_compare.json": "51C50DD1C3C02E8D718F00EB75A9EB462D2F3AC7A2A7CA634431662CD78CE61C",
+  "phase36_5_c14_intercept_standardize_audit.json": "9A6F37BCC8C639B1AF3AA553125C54F7377E373F85DB63510B9C8097DDF0F3D6",
+  "phase36_5_c16_penalty_factor_zero_audit.json": "E473ADB35C1329D2D073B64592B9108BA64408D31F12DE7AEF931D8252890315"
+ },
+ "production_sha256_after": {
+  "pyenmeval/_glmnet_l1_cd.py": "49D96A0FE815D6E743A22CD022F514B0B5DB088A65F4BDFA6B529260021C505A",
+  "pyenmeval/maxnet_model.py": "2C96CD70AFFA0862DEB2ECED2D40FE5882940D4B1966338B70EC61571CAFCC8A",
+  "pyenmeval/enmevaluate.py": "F73FCF4D78F4767A2CB574184BEF7E610E757682DD38D43315F2C0ED3743659A",
+  "pyenmeval/feature_generation.py": "7C65CD053B4870D4E71AFBB4390EBC0F67B95EDCDE8D4E8339A5FFE7EEC61368",
+  "pyenmeval/metrics.py": "E068121031B7B18082D690F70C8C99C9AF0F40B1DD3560AB7C6F8078376B6CAA",
+  "pyenmeval/data_split.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/run_kfold.py": "FADF34C2585540EE973D90F79D80822E53AA6D07E86C247851E1744DC44DC09A",
+  "pyenmeval/run_jackknife.py": "3EC5DE7317EC1786AC5555D6F79A6D5304318BFE2969EEA665D0AAE2819618AE",
+  "pyenmeval/utils.py": "F244D0189B6DB2E99F354EF688763213DFA7B92A2CA1B31B101567BFC1331232",
+  "pyenmeval/maxent_wrapper.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "pyenmeval/__init__.py": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+ },
+ "production_unchanged": true,
+ "n_tests": 7,
+ "n_tests_with_errors": 0
+}
