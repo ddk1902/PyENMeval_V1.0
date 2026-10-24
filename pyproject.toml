@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyenmeval"
+version = "1.0.0"
+description = "A Python implementation of ENMeval for ecological niche model evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Diego Gomez", email = "gomezdiego1902@gmail.com" },
+]
+keywords = [
+    "GIS",
+    "ENMeval",
+    "MaxEnt",
+    "species_distribution",
+    "ecological_niche_modeling",
+    "SDM",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# Runtime dependencies: only those actually imported by the pyenmeval/ package.
+# Verified by AST analysis of all modules in pyenmeval/.
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.1",
+    "scikit-learn>=1.3",
+    "rasterio>=1.4",
+    # NOTA: el packaging anterior declaraba `geopandas>=1.13`, que es
+    # INSATISFACTIBLE (se interpreta como 1.13.0 y la ultima version
+    # publicada es 1.2.0). Se corrige a >=1.0, limite satisfecho por 1.2.0
+    # y compatible con la API usada en spatial_utils.py.
+    "geopandas>=1.0",
+    # Transitive through geopandas, declared explicitly because the code
+    # relies on their coordinate/CRS semantics.
+    "shapely>=2.1",
+    "pyproj>=3.6",
+]
+
+[project.optional-dependencies]
+# Development / testing. Not required to run the package.
+dev = [
+    "pytest>=8.0",
+]
+# Auxiliary packages used ONLY by scripts/ and examples/ (not by the package).
+scripts = [
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "seaborn>=0.12",
+    "tqdm>=4.66",
+    "joblib>=1.31",
+    "geopy>=2.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/ddk1902/PyENMeval_V1.0"
+Repository = "https://github.com/ddk1902/PyENMeval_V1.0"
+"Bug Tracker" = "https://github.com/ddk1902/PyENMeval_V1.0/issues"
+
+[tool.setuptools]
+# Explicit package list: avoids auto-discovery picking up scripts/, utils/,
+# pyagent/, notebooks/pyagent/ or state/ as importable packages.
+packages = ["pyenmeval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

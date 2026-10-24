@@ -1,0 +1,30 @@
+# PyENMeval - Dependencias de RUNTIME
+#
+# Esta lista se mantiene sincronizada con [project.dependencies] en
+# pyproject.toml, que es la fuente oficial de verdad.
+#
+# Si instalas el paquete, pip ya resuelve esto automaticamente:
+#     pip install -e .
+#
+# Usa este archivo solo para entornos ad-hoc o notebooks.
+
+# --- Nucleo numerico / datos ---
+numpy>=1.24
+pandas>=2.1
+scikit-learn>=1.3
+
+# --- GIS / raster ---
+rasterio>=1.4
+# NOTA: antes se declaraba `geopandas>=1.13`, que es insatisfacible
+# (se interpreta como 1.13.0 y la ultima version publicada es 1.2.0).
+geopandas>=1.0
+
+# --- Geometria y proyecciones (transitivas vía geopandas, declaradas
+#     explícitamente porque el código depende de su semántica) ---
+shapely>=2.1
+pyproj>=3.6
+
+# NOTA: este archivo ya NO declara `pyenmeval`.
+# Antes lo hacía (`pyenmeval>=0.2`), lo que producía una dependencia
+# circular: el paquete exigía instalado al propio paquete. Se eliminó
+# en el PASO 2 (unificacion de packaging).    

@@ -1,0 +1,100 @@
+# ==========================================
+# ENTORNO VIRTUAL
+# ==========================================
+.venv/
+venv/
+.env/
+.virtual_env/
+env/
+
+# ==========================================
+# EDITOR
+# ==========================================
+# NOTA: `.vscode/` se versiona deliberadamente para que la configuracion
+# del interprete (.venv) se comparta con el equipo. NO anadirlo aqui.
+.idea/
+
+# ==========================================
+# CACHE BYTECODE / COMPILACION
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Checkpoints de Jupyter (cualquier ubicacion del proyecto).
+# NO se borran del disco: solo se excluyen del repositorio.
+.ipynb_checkpoints/
+
+# ==========================================
+# ARTEFACTOS DE PACKAGING / BUILD
+# ==========================================
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# ==========================================
+# DISTRIBUCION / INSTALACION
+# ==========================================
+*.whl
+*.tar.gz
+
+# ==========================================
+# SALIDAS GENERADAS
+# ==========================================
+outputs/
+*.tif
+*.joblib
+Resultados/
+
+# ==========================================
+# DATOS PESADOS (no versionar)
+# ==========================================
+data/rasters_ascii/
+data/maps/
+rasters/
+rasters_aligned/
+rasters_reproj/
+rasters_subset/
+rasters_wgs84/
+shapefiles/
+occurrences.csv
+model_comparison.csv
+estructura.txt
+
+# ==========================================
+# TESTS
+# ==========================================
+# NOTA: antes `tests/` estaba excluido aqui, lo que hacia imposible
+# versionar cualquier test. Se elimino esa regla en el PASO 2 para que
+# `tests/` sea una parte real y versionada del proyecto.
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# PROYECTOS / ARTEFACTOS AJENOS AL NUCLEO
+# ==========================================
+# pyagent/: proyecto independiente de agente IA (imports como
+# `from llm.lmstudio_client` que no existen). No forma parte de PyENMeval.
+# NO se borra del disco: solo se excluye del repositorio.
+pyagent/
+
+# state/: artefactos generados por herramientas de analisis. Los archivos
+# actuales estan vacios (0 bytes). NO se borran del disco.
+state/
+
+# notebooks/pyagent/: archivos vacios del proyecto de agente.
+# Se excluye SOLO esta subcarpeta; `notebooks/` en general sigue
+# versionandose porque podria contener material cientifico/documentacion.
+notebooks/pyagent/
+
+# ==========================================
+# SISTEMA OPERATIVO
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
